@@ -186,8 +186,8 @@ table.inner td{border:1px solid var(--line);padding:6px 10px}
 .mode-card .tx{display:flex;flex-direction:column;font-size:14px}
 .mode-card .tx b{font-size:16px;font-weight:600}
 .mode-card .tx span{color:var(--ann)}
-.spk{position:relative;display:inline-flex;align-items:center;font-size:14px;color:var(--ann)}
-.spk select{appearance:none;border:0;background:transparent;font:inherit;color:inherit;padding-right:22px;cursor:pointer}
+.spk{position:relative;display:inline-flex;align-self:flex-start;align-items:center;font-size:14px;color:var(--ann)}
+.spk select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;color:inherit;padding:0 22px 0 0;margin:0;cursor:pointer}
 .spk svg.i{position:absolute;right:0;width:18px;height:18px;pointer-events:none}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;cursor:pointer}
@@ -273,11 +273,11 @@ function seed(){
  ALL.forEach(l=>{ if(l.unit.id==='u1') order.push(l.id); });
  ['m-launch','m-measuring-mass','m-measuring-weight'].forEach(id=>order.push(id));
  for(let i=order.length-1;i>=0;i--){ taught[order[i]]={endedAt:t,took:36+((i*7)%9)}; t-= (i>order.length-4? 2*DAY : DAY+ (i%3)*DAY/2); }
- return {taught,active:null,setupChecked:false,mode:'presenter',speaker:'Laptop speakers',volume:60,soundTested:false,selected:null,panelOpen:true};
+ return {taught,active:null,setupChecked:false,mode:'presenter',speaker:'Laptop speakers',volume:60,soundTested:true,selected:null,panelOpen:false};
 }
 let S; let mem=null;
-function load(){ try{const v=localStorage.getItem(KEY); if(v){ const o=JSON.parse(v); o.taught=seed().taught; return o; }}catch(e){} return mem||seed(); }
-function save(){ mem=S; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+function load(){ try{localStorage.removeItem(KEY);}catch(e){} return seed(); }
+function save(){ mem=S; }
 S=load();
 
 const ago=ts=>{const d=now()-ts; if(d<MIN) return 'just now'; if(d<60*MIN){const m=Math.round(d/MIN);return m+(m===1?' minute':' minutes')+' ago';} if(d<DAY){const h=Math.round(d/60/MIN);return h+(h===1?' hour':' hours')+' ago';} const dd=Math.round(d/DAY); if(dd===1) return 'yesterday'; if(dd<7) return dd+' days ago'; const w=Math.round(dd/7); return w===1?'last week':w+' weeks ago';};
@@ -425,12 +425,14 @@ function step1(next){ // next: function or null (standalone)
    <div class="vol">${I('vol','muted')}<input type="range" min="0" max="100" value="${S.volume}" data-vol aria-label="Volume"><button class="icon-btn" data-volstep="-10" aria-label="Turn volume down">${I('minus')}</button><button class="icon-btn" data-volstep="10" aria-label="Turn volume up">${I('plus')}</button><button class="btn ${S.soundTested?'btn-flat':'btn-sec'}" data-test>Test</button></div></div>
  </div><div class="acts"><button class="btn btn-flat" data-close>Cancel</button><button class="btn btn-pri" data-step1done>${next?'Next':'Done'}</button></div>`);
  step1.next=next;
+ fitSelect(document.querySelector('[data-spk]'));
 }
+function fitSelect(sel){ if(!sel) return; const c=document.createElement('canvas').getContext('2d'); c.font=getComputedStyle(sel).font; sel.style.width=Math.ceil(c.measureText(sel.value).width)+22+'px'; }
 function step2(id,from){
  const L=full(id); const res=L.resources;
  let choice=step2.choice&&step2.choice.id===id?step2.choice.v:(res[0]||'none');
  const opt=(v,ic,t,d)=>`<label class="opt${choice===v?' sel':''}"><input type="radio" name="first" value="${v}"${choice===v?' checked':''}>${ic}<div class="rtx"><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:''}</div></label>`;
- modal(`<h3>What should the projector show?</h3><div class="opts">${res.map(r=>opt(r,kindIcon(R[r].kind),R[r].title,R[r].dur)).join('')}${opt('none','','Nothing yet','Share it later from the lesson plan')}</div>
+ modal(`<h3>What should the projector show?</h3><div class="opts">${res.map(r=>opt(r,kindIcon(R[r].kind),R[r].title,R[r].dur)).join('')}${opt('none','','Nothing yet','')}</div>
  <div class="acts"><button class="btn btn-flat" data-${from==='home'?'back1':'close'}>${from==='home'?'Back':'Cancel'}</button><button class="btn btn-pri" data-go="${id}">Start lesson</button></div>`);
  step2.id=id; step2.from=from; step2.choice={id,v:choice};
 }
@@ -446,6 +448,7 @@ function startLesson(id,first){
  toast(S.active.sharing?`Lesson started · Sharing ${R[S.active.sharing].title}`:'Lesson started');
 }
 function endLesson(){ const a=S.active; if(!a) return; S.taught[a.id]={endedAt:now(),took:Math.max(1,Math.round(elapsed(a)/MIN))}; S.active=null; S.selected=null; save(); rerender(); window.scrollTo({top:0,behavior:'smooth'}); toast('Lesson ended'); }
+function switchPrompt(id,from){ const cur=byId(S.active.id), nxt=byId(id); modal(`<h3>Another lesson is in progress</h3><div>End “${esc(cur.title)}” to start “${esc(nxt.title)}”.</div><div class="acts"><button class="btn btn-flat" data-close>Cancel</button><button class="btn btn-pri" data-switchgo="${id}" data-from="${from}">End and start</button></div>`); }
 function confirmRestart(id,from){ modal(`<h3>Restart this lesson?</h3><div>The timer will start again from 00:00.</div><div class="acts"><button class="btn btn-flat" data-close>Cancel</button><button class="btn btn-pri" data-restartgo="${id}" data-from="${from}">Restart lesson</button></div>`); }
 function preview(rid){ const r=R[rid]; modal(`<div class="vh">${kindIcon(r.kind)}<b>${esc(r.title)}</b>${S.active&&full(S.active.id)&&full(S.active.id).resources.includes(rid)&&S.active.sharing!==rid?`<button class="btn btn-pri" data-share="${rid}">Share on projector</button>`:''}<button class="icon-btn" data-close aria-label="Close">${I('close')}</button></div><div class="vb">${kindIcon(r.kind,'big')}<div>${esc(r.title)} — resource preview</div></div>`,'viewer'); }
 
@@ -473,6 +476,7 @@ document.addEventListener('click',e=>{
  if('back1' in d){ step1(()=>afterSetup(step2.id,'home')); return; }
  if(d.go){ const v=(document.querySelector('input[name=first]:checked')||{}).value; startLesson(d.go,v); return; }
  if(d.volstep){ S.volume=Math.max(0,Math.min(100,S.volume+(+d.volstep))); save(); document.querySelectorAll('[data-vol]').forEach(r=>r.value=S.volume); return; }
+ if(d.switchgo){ const id=d.switchgo, fr=d.from; closeModal(); const a=S.active; S.taught[a.id]={endedAt:now(),took:Math.max(1,Math.round(elapsed(a)/MIN))}; S.active=null; save(); rerender(); toast('Lesson ended'); beginStart(id,fr); return; }
  if(d.restartgo){ const id=d.restartgo; closeModal(); if(S.active&&S.active.id!==id){ endLesson(); } afterSetup(id,d.from); return; }
  const act=d.act; if(!act) return;
  const curLesson=(location.hash.match(/^#\/lesson\/(.+)$/)||[])[1];
@@ -480,8 +484,8 @@ document.addEventListener('click',e=>{
  if(act==='home'){ go('#/'); }
  else if(act==='view'){ go('#/lesson/'+homeSel); }
  else if(act==='continue'){ const a=S.active; if(a.pausedAt){ a.pausedTotal+=now()-a.pausedAt; a.pausedAt=null; save(); } go('#/lesson/'+a.id); }
- else if(act==='start'){ if(S.active&&S.active.id!==(curLesson||homeSel)){ toast('End the lesson in progress first'); return; } beginStart(curLesson||homeSel, curLesson?'view':'home'); }
- else if(act==='restart'){ confirmRestart(curLesson||homeSel, curLesson?'view':'home'); }
+ else if(act==='start'){ const tid=curLesson||homeSel, fr=curLesson?'view':'home'; if(S.active&&S.active.id!==tid){ switchPrompt(tid,fr); return; } beginStart(tid,fr); }
+ else if(act==='restart'){ const tid=curLesson||homeSel, fr=curLesson?'view':'home'; if(S.active&&S.active.id!==tid){ switchPrompt(tid,fr); return; } confirmRestart(tid,fr); }
  else if(act==='checksetup'){ step1(null); }
  else if(act==='floatmin'){ S.floatMin=!S.floatMin; save(); rerender(); }
  else if(act==='panel'){ S.panelOpen=S.panelOpen===false; save(); rerender(); }
@@ -491,7 +495,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.matches('input[name=first]')){ step2.choice={id:step2.id,v:e.target.value}; document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.querySelector('input').checked)); }
- if(e.target.matches('[data-spk]')){ S.speaker=e.target.value; S.soundTested=false; save(); step1(step1.next); }
+ if(e.target.matches('[data-spk]')){ S.speaker=e.target.value; save(); step1(step1.next); }
 });
 document.addEventListener('input',e=>{ if(e.target.matches('[data-vol]')){ S.volume=+e.target.value; save(); document.querySelectorAll('[data-vol]').forEach(r=>{ if(r!==e.target) r.value=S.volume; }); } });
 setInterval(()=>{ if(S.active) document.querySelectorAll('[data-timer]').forEach(n=>n.textContent=fmt(elapsed(S.active))); },1000);
