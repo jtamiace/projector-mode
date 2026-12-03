@@ -276,7 +276,7 @@ function seed(){
  return {taught,active:null,setupChecked:false,mode:'presenter',speaker:'Laptop speakers',volume:60,soundTested:false,selected:null,panelOpen:true};
 }
 let S; let mem=null;
-function load(){ try{const v=localStorage.getItem(KEY); if(v) return JSON.parse(v);}catch(e){} return mem||seed(); }
+function load(){ try{const v=localStorage.getItem(KEY); if(v){ const o=JSON.parse(v); o.taught=seed().taught; return o; }}catch(e){} return mem||seed(); }
 function save(){ mem=S; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
 S=load();
 
