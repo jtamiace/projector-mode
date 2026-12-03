@@ -348,7 +348,7 @@ function renderHome(){
  let chip='';
  if(st==='live') chip=`<span class="chip">In progress · ${fmt(elapsed(S.active))}</span>`;
  else if(st==='done') chip=`<span class="chip ok">Completed ${ago(S.taught[sel].endedAt)}</span>`;
- else if(sel===featuredId()) chip=`<span class="chip">Next to teach</span>`;
+ else if(sel===featuredId()) chip=`<span class="chip">Next</span>`;
  else chip=`<span class="chip grey">Not started</span>`;
  let acts='';
  if(!L) acts=`<button class="btn btn-pri" disabled>Start lesson</button><button class="btn btn-sec" disabled>View</button><span class="muted" style="font-size:14px">Not in this prototype</span>`;
@@ -377,7 +377,7 @@ $('#app').innerHTML=`${appbar()}
 function listHTML(sel){
  return D.units.map(un=>`<div class="ugroup"><div class="unit">${esc(un.title)}</div>`+un.lessons.map(x=>{const s=status(x.id); const f=x.id===featuredId();
    const badge=s==='done'?`<span class="badge done">${I('check')}</span>`:s==='live'?`<span class="badge live">${x.num}</span>`:`<span class="badge${f?' next':''}">${x.num}</span>`;
-   const sub=s==='done'?`Completed ${ago(S.taught[x.id].endedAt)}`:s==='live'?'In progress':f?'Next to teach':'';
+   const sub=s==='done'?`Completed ${ago(S.taught[x.id].endedAt)}`:s==='live'?'In progress':f?'Next':'';
    return `<div class="li-row${x.id===sel?' sel':''}" data-pick="${x.id}">${badge}<div class="tx"><span class="ttl">${esc(x.title)}</span>${sub?`<span class="s">${sub}</span>`:''}</div></div>`;}).join('')+'</div>').join('');
 }
 function appbar(){ return `<header class="appbar"><div class="brand">${I('menu')} Coach</div><nav class="tabs"><span class="tab active">${I('dash')}Class home</span><span class="tab">${I('book')}Courses</span><span class="tab">${I('book')}Lessons</span><span class="tab">${I('quiz')}Quizzes</span><span class="tab">${I('person')}Learners</span><span class="tab">${I('group')}Groups</span></nav><div class="user" id="user">${I('person')} username<div class="menu" id="umenu"><button data-act="reset">Reset prototype</button></div></div></header>`; }
@@ -394,7 +394,7 @@ function setupTable(mode){
 }
 function projBox(L,compact){
  const a=S.active, res=L.resources||[];
- if(!res.length) return compact?`<div class="fs"><div class="fl">On the projector</div><div class="muted">No Kolibri resources for this lesson</div></div>`:`<div class="tbox proj"><div class="th"><span>On the projector</span></div><div class="empty">No Kolibri resources for this lesson</div></div>`;
+ if(!res.length) return '';
  const cur=a.sharing; const others=res.filter(r=>r!==cur);
  if(compact){
   return `<div class="fs"><div class="fl">On the projector</div>${cur?`<div class="fr">${kindIcon(R[cur].kind)}${esc(R[cur].title)}</div><button class="btn btn-sec" data-unshare>Stop sharing</button>`:'<div class="muted" style="font-size:16px">Nothing is showing</div>'}</div>`+
@@ -420,10 +420,10 @@ function floatPanel(L){
  if(v==='top'){
   const res=L.resources||[], cur=a.sharing;
   const menu=S.slotOpen?`<div class="tb-menu">${res.map(r=>`<button class="tb-item${r===cur?' cur':''}" data-share="${r}">${kindIcon(R[r].kind)}<span class="rtx"><b>${esc(R[r].title)}</b>${R[r].dur?`<span>${esc(R[r].dur)}</span>`:''}</span>${r===cur?I('check','ck'):''}</button>`).join('')}${cur?'<div class="tb-div"></div><button class="tb-item" data-unshare>Stop sharing</button>':''}</div>`:'';
-  const slot=res.length?`<div class="tb-slotwrap"><button class="tb-slot" data-act="slot">${cur?kindIcon(R[cur].kind):''}<span class="rtx"><span>On the projector</span><b>${cur?esc(R[cur].title):'Nothing'}</b></span>${I(S.slotOpen?'less':'down')}</button>${menu}</div>`:`<div class="tb-slot static"><span class="rtx"><span>On the projector</span><b>No Kolibri resources</b></span></div>`;
+  const slot=res.length?`<div class="tb-slotwrap"><button class="tb-slot" data-act="slot">${cur?kindIcon(R[cur].kind):''}<span class="rtx"><span>On the projector</span><b>${cur?esc(R[cur].title):'Nothing'}</b></span>${I(S.slotOpen?'less':'down')}</button>${menu}</div>`:'';
   return `<aside class="float topbar-float" id="float"><div class="tb-grp"><button class="icon-btn on-blue" data-act="pause" aria-label="${a.pausedAt?'Resume timer':'Pause timer'}">${I(a.pausedAt?'play':'pause')}</button><span class="tb-time" data-timer>${fmt(elapsed(a))}</span></div><span class="tb-dv"></span>
-   <div class="tb-grp vol">${I('vol')}<input type="range" min="0" max="100" value="${S.volume}" data-vol aria-label="Volume"><button class="icon-btn on-blue sm" data-volstep="-10" aria-label="Turn volume down">${I('minus')}</button><button class="icon-btn on-blue sm" data-volstep="10" aria-label="Turn volume up">${I('plus')}</button></div><span class="tb-dv"></span>
-   ${slot}<span class="tb-dv"></span><button class="btn btn-sec" data-act="end">End lesson</button>${tester}</aside>`;
+   ${res.length?`<div class="tb-grp vol">${I('vol')}<input type="range" min="0" max="100" value="${S.volume}" data-vol aria-label="Volume"><button class="icon-btn on-blue sm" data-volstep="-10" aria-label="Turn volume down">${I('minus')}</button><button class="icon-btn on-blue sm" data-volstep="10" aria-label="Turn volume up">${I('plus')}</button></div><span class="tb-dv"></span>`:''}
+   ${slot?slot+'<span class="tb-dv"></span>':''}<button class="btn btn-sec" data-act="end">End lesson</button>${tester}</aside>`;
  }
  const mn=!!S.floatMin;
  return `<aside class="float${mn?' min':''}" id="float"><div class="fh"><div class="fh-row"><span>Lesson time</span><button class="icon-btn on-blue sm" data-act="floatmin" aria-label="${mn?'Expand panel':'Minimize panel'}">${I(mn?'more':'less')}</button></div><div class="timer"><button class="icon-btn on-blue" data-act="pause" aria-label="Pause timer">${I(a.pausedAt?'play':'pause')}</button><span data-timer>${fmt(elapsed(a))}</span></div></div>${mn?'':projBox(L,true)+'<div class="ff"><button class="btn btn-pri" data-act="end">End lesson</button></div>'}${tester}</aside>`;
