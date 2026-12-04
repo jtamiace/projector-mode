@@ -471,7 +471,7 @@ const ILL={presenter:`<svg width="104" height="64" viewBox="0 0 104 64"><rect x=
 function step1(next){ // next: function or null (standalone)
  const m=S.mode==='presenter'?{t:'Presenter view',d:'Resource shows on projector. Lesson plan shows on your screen.',sw:'Use mirror screen instead'}:{t:'Mirror screen',d:'Both you and the class see your whole screen.',sw:'Use presenter view instead'};
  modal(`<h3>Check your setup</h3><div>
-  <div class="setup-row"><div class="sr-head"><span class="st ok">${I('check')}</span><div class="tx"><b>Projector</b><span>Connected</span></div></div>
+  <div class="setup-row"><div class="sr-head"><span class="st ok">${I('check')}</span><div class="tx"><b>Projector (Connected)</b></div></div>
    <div class="mode-card"><div class="ill">${ILL[S.mode]}</div><div class="tx"><b>${m.t}</b><span>${m.d}</span></div></div><div><button class="link" data-mode>${m.sw}</button></div></div>
   <div class="setup-row"><div class="sr-head">${S.soundTested?`<span class="st ok">${I('check')}</span>`:'<span class="st no"></span>'}<div class="tx"><b>Sound</b><span class="spk"><select data-spk aria-label="Speaker">${['Laptop speakers','Projector speakers (HDMI)','JBL Go 3 (Bluetooth)'].map(o=>`<option${o===S.speaker?' selected':''}>${o}</option>`).join('')}</select>${I('down')}</span></div></div>
    <div class="vol">${I('vol','muted')}<input type="range" min="0" max="100" value="${S.volume}" data-vol aria-label="Volume"><button class="icon-btn" data-volstep="-10" aria-label="Turn volume down">${I('minus')}</button><button class="icon-btn" data-volstep="10" aria-label="Turn volume up">${I('plus')}</button><button class="btn ${S.soundTested?'btn-flat':'btn-sec'}" data-test>Test</button></div></div>
