@@ -129,6 +129,10 @@ table.inner td{border:1px solid var(--line);padding:6px 10px}
 .lab-sm{font-size:14px;font-weight:600;color:var(--ann);margin-bottom:12px}
 .res-list{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .tbox{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tbox.setup{border:0;border-radius:0;overflow:visible}
+.tbox.setup .th{background:none;padding:0;min-height:44px}
+.tbox.setup .tr{padding-left:0}
+.tbox.setup .th+.tr{border-top:0}
 .cols.live{gap:0}
 .cols.live>.tbox{border:0;border-radius:0}
 .cols.live>.tbox:first-child{padding-right:24px}
@@ -397,8 +401,8 @@ function setupTable(mode){
  const proj=`Connected · ${S.mode==='presenter'?'Presenter view':'Mirror screen'}`;
  const okS=`<span class="st ok">${I('check')}</span>`, noS='<span class="st no"></span>';
  const sound=mode==='live'?`<div class="v"><div>${esc(S.speaker)}</div><div class="vol">${I('vol')}<input type="range" min="0" max="100" value="${S.volume}" data-vol aria-label="Volume"><button class="icon-btn" data-volstep="-10" aria-label="Turn volume down">${I('minus')}</button><button class="icon-btn" data-volstep="10" aria-label="Turn volume up">${I('plus')}</button></div></div>`
-   :`<span class="v">${esc(S.speaker)} · ${S.volume}% volume</span>`;
- return `<div class="tbox"><div class="th"><span>Your setup</span>${mode==='live'?'':'<button class="btn btn-flat" data-act="checksetup">Edit</button>'}</div>
+   :`<span class="v">${esc(S.speaker)}</span>`;
+ return `<div class="tbox setup"><div class="th"><span>Your setup</span>${mode==='live'?'':'<button class="btn btn-sec" data-act="checksetup">Edit</button>'}</div>
   <div class="tr"><span class="k">Projector</span>${okS}<span class="v">${proj}</span></div>
   <div class="tr" style="align-items:${mode==='live'?'flex-start':'center'}"><span class="k">Sound</span>${S.speaker?okS:noS}${sound}</div></div>`;
 }
@@ -518,7 +522,7 @@ document.addEventListener('click',e=>{
  if(d.pick&&location.hash.startsWith('#/lesson/')){ if(full(d.pick)) go('#/lesson/'+d.pick); else toast('This lesson plan isn’t in the prototype'); return; }
  if(d.pick){ S.selected=d.pick; save(); const st=$('#lplist').scrollTop; renderHome(); $('#lplist').scrollTop=st; return; }
  if(d.nav){ const cur=S.selected&&byId(S.selected)?S.selected:featuredId(); const n=ALL[idx(cur)+(+d.nav)]; if(n){ S.selected=n.id; save(); renderHome(); } return; }
- if(d.res){ const a=S.active; if(a&&full(a.id)&&full(a.id).resources.includes(d.res)&&location.hash.includes(a.id)){ a.sharing=d.res; save(); rerender(); toast('Sharing '+R[d.res].title); } else preview(d.res); return; }
+ if(d.res){ const a=S.active; if(a&&full(a.id)&&full(a.id).resources.includes(d.res)&&location.hash.includes(a.id)){ if(a.sharing===d.res){ a.sharing=null; save(); rerender(); toast('Stopped sharing'); } else { a.sharing=d.res; save(); rerender(); toast('Sharing '+R[d.res].title); } } else preview(d.res); return; }
  if(d.share){ S.slotOpen=false; S.active.sharing=d.share; save(); closeModal(); rerender(); toast('Sharing '+R[d.share].title); return; }
  if('unshare' in d){ S.slotOpen=false; S.active.sharing=null; save(); rerender(); toast('Stopped sharing'); return; }
  if('close' in d){ closeModal(); return; }
