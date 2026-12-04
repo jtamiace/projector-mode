@@ -68,6 +68,13 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 .lp-list{width:320px;flex:none;position:relative;overflow-y:auto;max-height:560px}
 .lp-list .unit{position:sticky;top:0;z-index:1;background:#f5f5f5;padding:10px 12px 8px;font-size:14px;font-weight:600;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .lp-list .ugroup:first-child .unit{border-top:0}
+.unit{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lp-list .unit{padding-top:4px;padding-bottom:4px;min-height:44px;box-sizing:border-box}
+.unit .ujump svg.i{width:24px;height:24px}
+.unit .ujump{visibility:hidden}
+.unit.stuck .ujump{visibility:visible}
+.unit-menu{position:fixed;z-index:50;width:280px;background:#fff;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.2);padding:8px 0;color:var(--text);max-height:60vh;overflow-y:auto}
+.unit-menu .tb-item{font-weight:400}
 .li-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px;border-left:4px solid transparent}
 .li-row:hover{background:#fafafa}
 .li-row.sel{background:var(--pri-light);border-left-color:var(--pri)}
@@ -287,6 +294,7 @@ const P={
  vol:'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',
  minus:'M19 13H5v-2h14v2z', plus:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
  menu:'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z',
+ list:'M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z',
  person:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
  dash:'M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z',
  book:'M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z',
@@ -389,7 +397,7 @@ $('#app').innerHTML=`${appbar()}
  const box=$('#lplist'), row=box.querySelector('.li-row.sel'); box.style.maxHeight=Math.max(420,$('.lp-main').offsetHeight)+'px'; if(row){ box.style.scrollBehavior='auto'; box.scrollTop=row.offsetTop-box.clientHeight/2+row.offsetHeight/2; box.style.scrollBehavior=''; }
 }
 function listHTML(sel){
- return D.units.map(un=>`<div class="ugroup"><div class="unit">${esc(un.title)}</div>`+un.lessons.map(x=>{const s=status(x.id); const f=x.id===featuredId();
+ return D.units.map(un=>`<div class="ugroup" data-u="${un.id}"><div class="unit"><span>${esc(un.title)}</span><button class="icon-btn sm ujump" data-act="units" aria-label="Jump to a unit" title="Jump to a unit">${I('list')}</button></div>`+un.lessons.map(x=>{const s=status(x.id); const f=x.id===featuredId();
    const badge=s==='done'?`<span class="badge done">${I('check')}</span>`:s==='live'?`<span class="badge live">${x.num}</span>`:`<span class="badge${f?' next':''}">${x.num}</span>`;
    const sub=s==='done'?`Completed ${ago(S.taught[x.id].endedAt)}`:s==='live'?'In progress':f?'Next':'';
    return `<div class="li-row${x.id===sel?' sel':''}" data-pick="${x.id}">${badge}<div class="tx"><span class="ttl">${esc(x.title)}</span>${sub?`<span class="s">${sub}</span>`:''}</div></div>`;}).join('')+'</div>').join('');
@@ -515,9 +523,31 @@ window.addEventListener('hashchange',()=>{ const m=location.hash.match(/^#\/less
 function pauseIfLeaving(){ const a=S.active; if(a&&!a.pausedAt){ a.pausedAt=now(); save(); } }
 
 /* ---------- events ---------- */
+function closeUnitMenu(){ const m=$('#unitmenu'); if(m) m.remove(); }
+function toggleUnitMenu(btn){
+ if($('#unitmenu')){ closeUnitMenu(); return; }
+ const box=btn.closest('.ugroup').parentElement, br=box.getBoundingClientRect();
+ let cur=null; box.querySelectorAll('.ugroup').forEach(g=>{ if(g.getBoundingClientRect().top-br.top<=2) cur=g.dataset.u; }); if(!cur) cur=btn.closest('.ugroup').dataset.u;
+ const m=document.createElement('div'); m.className='unit-menu'; m.id='unitmenu';
+ m.innerHTML=D.units.map(u=>`<button class="tb-item${u.id===cur?' cur':''}" data-unit="${u.id}"><span class="rtx" style="flex:1">${esc(u.title)}</span>${u.id===cur?I('check','ck'):''}</button>`).join('');
+ document.body.appendChild(m); m._box=box;
+ const r=btn.getBoundingClientRect(); m.style.top=(r.bottom+4)+'px'; m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';
+}
+function jumpUnit(id){ const m=$('#unitmenu'), box=m&&m._box; closeUnitMenu(); if(!box) return; const g=box.querySelector(`.ugroup[data-u="${id}"]`); if(g){ box.scrollTop+=g.getBoundingClientRect().top-box.getBoundingClientRect().top; } }
+window.addEventListener('scroll',closeUnitMenu,{passive:true});
+function updateStuck(box){ const bt=box.getBoundingClientRect().top; box.querySelectorAll(':scope > .ugroup').forEach(g=>{ const r=g.getBoundingClientRect(); const u=g.querySelector('.unit'); if(u) u.classList.toggle('stuck', r.top-bt<=1 && r.bottom-bt>1); }); }
+function updateAllStuck(){ new Set([...document.querySelectorAll('.ugroup')].map(g=>g.parentElement)).forEach(updateStuck); }
+document.addEventListener('scroll',e=>{ if(e.target.querySelector && e.target.querySelector(':scope > .ugroup')) updateStuck(e.target); },true);
+new MutationObserver(()=>requestAnimationFrame(updateAllStuck)).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('resize',updateAllStuck);
+setTimeout(updateAllStuck,0); window.addEventListener('load',updateAllStuck);
+document.addEventListener('scroll',e=>{ if(e.target!==document && !(e.target.closest&&e.target.closest('#unitmenu'))) closeUnitMenu(); },true);
 document.addEventListener('click',e=>{
+ if(!e.target.closest('#unitmenu,[data-act="units"]')) closeUnitMenu();
  const t=e.target.closest('button,[data-pick],label.opt,#user'); if(!t) { const um=$('#umenu'); if(um) um.classList.remove('open'); return; }
  const d=t.dataset;
+ if(d.act==='units'){ toggleUnitMenu(t); return; }
+ if(d.unit){ jumpUnit(d.unit); return; }
  if(t.id==='user'||t.closest('#user')&&!d.act){ $('#umenu').classList.toggle('open'); return; }
  if(d.pick&&location.hash.startsWith('#/lesson/')){ if(full(d.pick)) go('#/lesson/'+d.pick); else toast('This lesson plan isn’t in the prototype'); return; }
  if(d.pick){ S.selected=d.pick; save(); const st=$('#lplist').scrollTop; renderHome(); $('#lplist').scrollTop=st; return; }
