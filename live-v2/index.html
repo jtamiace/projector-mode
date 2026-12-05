@@ -284,6 +284,8 @@ body.live{background:#fff}
 .lv{display:flex;flex-direction:column;height:calc(100vh - var(--vb));min-height:520px}
 .lv-bar{flex:none;background:var(--pri);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 16px 10px 24px;min-height:69px;box-sizing:border-box;position:relative;z-index:5}
 .lv-title{font-size:16px;font-weight:600;white-space:nowrap}
+.lv-bar .lv-back{margin-left:-12px;margin-right:-4px}
+.lv-bar .lv-back svg.i{fill:#fff}
 .lv-dv{width:1px;height:28px;background:rgba(255,255,255,.35)}
 .lv-timer{display:flex;align-items:center;gap:8px;font-size:28px;font-variant-numeric:tabular-nums}
 .lv-timer .icon-btn svg.i{width:28px;height:28px}
@@ -655,7 +657,7 @@ function lvSections(L){ let usedConnect=false, usedDq=false;
 }
 function lvBar(L,mode){ const a=S.active, res=L.resources||[], cur=a.sharing;
  const menu=S.slotOpen?`<div class="tb-menu">${res.map(r=>`<button class="tb-item${r===cur?' cur':''}" data-share="${r}">${kindIcon(R[r].kind)}<span class="rtx"><b>${esc(R[r].title)}</b>${R[r].dur?`<span>${esc(R[r].dur)}</span>`:''}</span>${r===cur?I('check','ck'):''}</button>`).join('')}${cur?'<div class="tb-div"></div><button class="tb-item" data-unshare>Stop sharing</button>':''}</div>`:'';
- return `<header class="lv-bar"><span class="lv-title" title="${esc(L.title)}">Lesson ${L.num}</span><span class="lv-dv"></span>
+ return `<header class="lv-bar"><button class="icon-btn on-blue lv-back" data-act="home" aria-label="Back to class home" title="Back to class home">${I('back')}</button><span class="lv-title" title="${esc(L.title)}">Lesson ${L.num}</span><span class="lv-dv"></span>
   <div class="lv-timer"><button class="icon-btn on-blue" data-act="pause" aria-label="${a.pausedAt?'Resume timer':'Pause timer'}">${I(a.pausedAt?'play':'pause')}</button><span data-timer>${fmt(elapsed(a))}</span>${a.pausedAt?'<span class="paused-tag">Paused</span>':''}</div>
   <button class="lv-planlink" data-act="${mode==='plan'?'slides':'fullplan'}">${mode==='plan'?'Back to slides':'Full lesson plan'}</button>
   <span class="lv-sp"></span>
