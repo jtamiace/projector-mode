@@ -317,8 +317,8 @@ body.live{background:#fff}
 .lv-link{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--pri);cursor:pointer}
 .lv-link:hover{text-decoration:underline}
 .lv-asks{display:flex;flex-direction:column;gap:8px}
-.lv-ask{display:flex;gap:10px;align-items:flex-start;background:#fff2f3;border-radius:8px;padding:10px 16px 10px 12px;font-size:18px;font-weight:600;line-height:1.4}
-.lv-ask svg.i{width:22px;height:22px;fill:#f76474;flex:none;margin-top:1px}
+.lv-ask{display:flex;gap:10px;align-items:flex-start;background:#fff5cc;border-radius:8px;padding:10px 16px 10px 12px;font-size:18px;font-weight:600;line-height:1.4}
+.lv-ask svg.i{width:22px;height:22px;fill:#e5b700;flex:none;margin-top:1px}
 .lv-say{display:flex;gap:12px;align-items:flex-start;background:#e5f9eb;border-left:4px solid #00992e;border-radius:6px;padding:9px 16px 9px 14px;font-size:19px;font-style:italic;line-height:1.4}
 .lv-say svg.i{width:22px;height:22px;fill:#00992e;flex:none;margin-top:1px}
 .lv-sub{margin:0;padding-left:24px;font-size:18px}
@@ -665,7 +665,7 @@ function lvBar(L,mode){ const a=S.active, res=L.resources||[], cur=a.sharing;
 let lvPages=null;
 function lvPaginate(L,secs){ // measure steps against the space available on this screen
  const body=$('#lvbody'), you=$('#lvyou'); if(!body||!you) return secs.map(s=>[{start:0,end:s.steps.length}]);
- const cs=getComputedStyle(body); const avail=body.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-$('#lvhead').offsetHeight-parseFloat(getComputedStyle($('#lvhead')).marginBottom)-$('#lvyoulab').offsetHeight-20;
+ const cs=getComputedStyle(body); const avail=body.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-$('#lvhead').offsetHeight-parseFloat(getComputedStyle($('#lvhead')).marginBottom);
  const meas=document.createElement('div'); meas.className='lv-you'; meas.style.cssText=`position:absolute;visibility:hidden;left:-9999px;top:0;width:${you.clientWidth}px`; document.body.appendChild(meas);
  const out=secs.map(s=>{ meas.innerHTML=s.steps.join(''); const hs=[...meas.children].map(c=>c.offsetHeight); const pages=[]; let start=0,h=0;
   hs.forEach((x,k)=>{ const add=(k>start?20:0)+x; if(k>start&&h+add>avail){ pages.push({start,end:k}); start=k; h=x; } else h+=add; });
@@ -682,7 +682,7 @@ function lvTimeline(secs,pages,cur){ const segs=[{name:'Overview',parts:1,si:-1}
 function lvRender(id){
  document.body.classList.add('white','live'); const L=full(id), l=byId(id); const secs=lvSections(L);
  // phase 1: skeleton for measuring
- $('#app').innerHTML=`<div class="lv" id="lv">${lvBar(L,'slides')}<nav class="lv-tl"><button class="lv-seg"><span class="lb">x</span><span class="bars"><i></i></span></button></nav><div class="lv-body" id="lvbody"><div class="lv-head" id="lvhead"><h2>Discover</h2><span class="lv-chip">${LI('clock')}5–30 min</span></div><div class="lv-cols"><div class="lv-you" id="lvyou"><div class="lv-lab" id="lvyoulab">${I('person')}You</div></div><aside class="lv-lrn"></aside></div></div></div>`;
+ $('#app').innerHTML=`<div class="lv" id="lv">${lvBar(L,'slides')}<nav class="lv-tl"><button class="lv-seg"><span class="lb">x</span><span class="bars"><i></i></span></button></nav><div class="lv-body" id="lvbody"><div class="lv-head" id="lvhead"><h2>Discover</h2><span class="lv-chip">${LI('clock')}5–30 min</span></div><div class="lv-cols"><div class="lv-you" id="lvyou"></div><aside class="lv-lrn"></aside></div></div></div>`;
  const pages=lvPaginate(L,secs); const sl=lvSlides(secs,pages); lvRender._slides=sl; const ci=lvCurIndex(sl), cur=sl[ci];
  let main;
  if(cur.s<0){ const obj=L.objectives||[];
@@ -692,7 +692,7 @@ function lvRender(id){
    <div class="lv-fact"><div class="lv-k">What learners choose today</div><div class="lv-choose">${esc(lvText(L.choose))}</div></div></div>`;
  } else { const s=secs[cur.s]; const n=s.learners.length, P=cur.n; const lr=P>1?s.learners.filter((_,j)=>Math.min(P-1,Math.floor(j*P/n))===cur.p):s.learners;
   main=`<div class="lv-head" id="lvhead"><h2>${esc(s.name)}</h2>${s.from!=null?`<span class="lv-chip">${LI('clock')}${s.from}–${s.to} min</span>`:''}${P>1?`<span class="lv-part">Part ${cur.p+1} of ${P}</span>`:''}</div>
-   <div class="lv-cols"><div class="lv-you" id="lvyou"><div class="lv-lab" id="lvyoulab">${I('person')}You</div>${s.steps.slice(cur.start,cur.end).join('')}</div>
+   <div class="lv-cols"><div class="lv-you" id="lvyou">${s.steps.slice(cur.start,cur.end).join('')}</div>
    ${lr.length?`<aside class="lv-lrn"><div class="lv-lab">${LI('people')}Learners</div><ul>${lr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></aside>`:''}</div>`; }
  const prev=ci>0, next=ci<sl.length-1;
  $('#app').innerHTML=`<div class="lv" id="lv">${lvBar(L,'slides')}${lvTimeline(secs,pages,cur)}<div class="lv-body" id="lvbody">${main}
