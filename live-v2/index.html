@@ -141,7 +141,8 @@ table.inner td{border:1px solid var(--line);padding:6px 10px}
 .res-list{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .tbox{border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .tbox.setup{border:0;border-radius:0;overflow:visible}
-.tbox.setup .th{background:none;padding:0;min-height:44px}
+.tbox.setup .th{background:none;padding:0;min-height:44px;justify-content:flex-start;gap:12px}
+.tbox.setup .th .link{font-weight:400}
 .tbox.setup .tr{padding-left:0}
 .tbox.setup .th+.tr{border-top:0}
 .cols.live{gap:0}
@@ -308,7 +309,7 @@ body.live{background:#fff}
 .lv-chip svg.i{width:20px;height:20px;fill:#e56a00}
 .lv-part{font-size:16px;color:var(--ann)}
 .lv-cols{display:flex;gap:48px;align-items:flex-start}
-.lv-you{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px}
+.lv-you{flex:1;min-width:0;display:flex;flex-direction:column;gap:28px}
 .lv-lab{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--ann)}
 .lv-lab svg.i{width:20px;height:20px;fill:var(--ann)}
 .lv-step{display:flex;gap:16px;align-items:flex-start}
@@ -497,7 +498,7 @@ function setupTable(mode){
  const okS=`<span class="st ok">${I('check')}</span>`, noS='<span class="st no"></span>';
  const sound=mode==='live'?`<div class="v"><div>${esc(S.speaker)}</div><div class="vol">${I('vol')}<input type="range" min="0" max="100" value="${S.volume}" data-vol aria-label="Volume"><button class="icon-btn" data-volstep="-10" aria-label="Turn volume down">${I('minus')}</button><button class="icon-btn" data-volstep="10" aria-label="Turn volume up">${I('plus')}</button></div></div>`
    :`<span class="v">${esc(S.speaker)}</span>`;
- return `<div class="tbox setup"><div class="th"><span>Your setup</span>${mode==='live'?'':'<button class="btn btn-sec" data-act="checksetup">Edit</button>'}</div>
+ return `<div class="tbox setup"><div class="th"><span>Your setup</span>${mode==='live'?'':'<button class="link" data-act="checksetup">Edit</button>'}</div>
   <div class="tr"><span class="k">Projector</span>${okS}<span class="v">${proj}</span></div>
   <div class="tr" style="align-items:${mode==='live'?'flex-start':'center'}"><span class="k">Sound</span>${S.speaker?okS:noS}${sound}</div></div>`;
 }
@@ -671,9 +672,9 @@ function lvPaginate(L,secs){ // measure steps against the space available on thi
  const cs=getComputedStyle(body); const avail=body.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-$('#lvhead').offsetHeight-parseFloat(getComputedStyle($('#lvhead')).marginBottom);
  const meas=document.createElement('div'); meas.className='lv-you'; meas.style.cssText=`position:absolute;visibility:hidden;left:-9999px;top:0;width:${you.clientWidth}px`; document.body.appendChild(meas);
  const out=secs.map(s=>{ meas.innerHTML=s.steps.join(''); const hs=[...meas.children].map(c=>c.offsetHeight); const pages=[]; let start=0,h=0;
-  hs.forEach((x,k)=>{ const add=(k>start?20:0)+x; if(k>start&&h+add>avail){ pages.push({start,end:k}); start=k; h=x; } else h+=add; });
+  hs.forEach((x,k)=>{ const add=(k>start?28:0)+x; if(k>start&&h+add>avail){ pages.push({start,end:k}); start=k; h=x; } else h+=add; });
   pages.push({start,end:hs.length});
-  if(pages.length>1){ const P=pages.length; const pack=t=>{const pg=[];let st=0,hh=0;hs.forEach((x,k)=>{const ad=(k>st?20:0)+x;if(k>st&&hh+ad>t){pg.push({start:st,end:k});st=k;hh=x;}else hh+=ad;});pg.push({start:st,end:hs.length});return pg;};
+  if(pages.length>1){ const P=pages.length; const pack=t=>{const pg=[];let st=0,hh=0;hs.forEach((x,k)=>{const ad=(k>st?28:0)+x;if(k>st&&hh+ad>t){pg.push({start:st,end:k});st=k;hh=x;}else hh+=ad;});pg.push({start:st,end:hs.length});return pg;};
    let lo=Math.max(...hs),hi=avail,best=pages; for(let it=0;it<20&&lo<=hi;it++){const mid=Math.floor((lo+hi)/2);const pg=pack(mid);if(pg.length<=P){best=pg;hi=mid-1;}else lo=mid+1;} return best; }
   return pages; });
  meas.remove(); return out; }
