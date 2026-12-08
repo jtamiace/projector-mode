@@ -714,6 +714,7 @@ function lvOverview(L){ const obj=L.objectives||[];
 }
 function lvRender(id){
  document.body.classList.add('white','live'); const L=full(id), l=byId(id); const secs=lvSections(L);
+ if(L.connect&&secs.length){ secs[0]={...secs[0],steps:[`<div class="lv-fact lv-connect"><div class="lv-k">Say this to connect today’s lesson to our driving question</div>${lvSay(lvText(L.connect))}</div>`,...secs[0].steps]}; }
  // phase 1: skeleton for measuring
  $('#app').innerHTML=`<div class="lv" id="lv">${lvBar(L,'slides')}<nav class="lv-tl"><button class="lv-seg"><span class="lb">x</span><span class="lv-trw"><span class="lv-trk"></span></span></button></nav><div class="lv-body" id="lvbody"><div class="lv-head" id="lvhead"><h2>Discover</h2><span class="lv-chip">${LI('clock')}5–30 min</span></div><div class="lv-cols"><div class="lv-you" id="lvyou"></div><aside class="lv-lrn"></aside></div></div></div>`;
  const pages=lvPaginate(L,secs); const sl=lvSlides(secs,pages); lvRender._slides=sl; const ci=lvCurIndex(sl), cur=sl[ci]; lvRender._tl=[secs,pages,cur];
