@@ -399,6 +399,15 @@ body.live{background:#fff}
 .pv-title{font-size:18px;font-weight:600}
 .pv-bar{gap:16px}
 .pv-list.on{background:var(--pri-light)}
+.lv.pp-open{padding-right:350px}
+.pv-panel{position:fixed;top:var(--vb);right:0;bottom:0;width:350px;background:#fff;border-left:1px solid var(--line);z-index:20;display:flex;flex-direction:column}
+.pp-head{height:61px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;border-bottom:1px solid var(--line);font-weight:600;font-size:16px}
+.pp-list{flex:1;overflow-y:auto}
+.pp-unit{display:flex;align-items:center;gap:12px;width:100%;appearance:none;border:0;border-bottom:1px solid var(--line);background:#fff;padding:12px 16px 12px 24px;text-align:left;cursor:pointer;font:inherit;color:var(--text)}
+.pp-unit.open{background:#f5f5f5}.pp-unit:hover{background:#fafafa}.pp-unit.open:hover{background:#efefef}
+.pp-unit .tx{flex:1;min-width:0;display:flex;flex-direction:column}.pp-unit .n{font-size:12px;color:var(--ann);line-height:1.4}.pp-unit b{font-size:14px;font-weight:600;line-height:1.4}
+.pp-unit svg.i{width:20px;height:20px;fill:var(--ann);flex:none}
+.pp-lessons .li-row{padding-left:20px}
 .lv-tl.pv{padding-left:16px}
 .lv-seg.ov{flex:0 0 120px}
 .lv-now.paused{background:#757575}
@@ -409,40 +418,44 @@ body.live{background:#fff}
 :root{--fineline:#dedede}
 .lv.focus .lv-body{padding-top:0}
 .lv.focus .lv-head{position:sticky;top:0;z-index:3;background:#fff;padding:36px 0 20px;border-bottom:1px solid var(--fineline)}
-.lv.focus .lv-cols>.lv-lrn{margin-top:36px}
+.lv-sec{display:flex;flex-direction:column;gap:44px}
 .lv.focus .lv-you{gap:44px}
 .lv.focus .lv-you.ov{gap:44px}
-.lv.focus .lv-lrn{position:sticky;top:36px}
+.lv.focus .lv-lrn{position:sticky;top:calc(var(--lvhh,101px) + 24px)}
 .lv-hnav{display:flex;gap:12px;flex:none}
 .lv-stepsrow{display:flex;margin-bottom:-28px}
 /* end of lesson (done state) */
 .lv-done{display:flex;flex-direction:column;gap:48px;padding-top:36px}
-.lv-done+.lv-cols{margin-top:12px}
-.lv.focus .lv-done .lv-cols>.lv-lrn{margin-top:0;position:static}
+.lv-done+.lv-sec{margin-top:12px}
+
 .er-chip{display:inline-flex;align-items:center;gap:6px;border-radius:16px;padding:4px 12px;font-size:16px;font-weight:600;line-height:22px;white-space:nowrap}
 .er-chip svg.i{width:20px;height:20px;fill:currentColor}
 .er-chip.ok{background:#e6f6ec;color:#00a14b}.er-chip.warn{background:#fff5cc;color:#8c6b00}.er-chip.t{background:#fff1e5;color:#e56b00}
-.er-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--fineline)}
+.er-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .er-title h2{margin:0 4px 0 0;font-size:32px;font-weight:600;line-height:1.35}
-.er-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 40px;margin-top:24px;align-items:start}
-.er-k{font-size:14px;font-weight:600;color:#616161;line-height:1.4;padding-top:3px}
-.er-v{font-size:22px;line-height:1.45;white-space:pre-wrap}
-.er-opts{display:flex;flex-direction:column;gap:10px}
-.er-opt{display:flex;align-items:center;gap:10px;font-size:18px;cursor:pointer}
+.er-grid{display:flex;gap:24px;align-items:flex-start}.er-main{flex:1;min-width:0}.er-main .er-left{margin-top:24px}.er-left{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+.er-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 40px;align-items:start}
+.er-card{width:267px;flex:none;box-sizing:border-box;background:#f5f5f5;border-radius:12px;padding:24px;align-items:flex-start!important;text-align:left!important;gap:8px!important}.er-card .qr-box{padding:6px;margin-bottom:8px}
+.er-k{font-size:14px;font-weight:600;color:#616161;line-height:1.4}
+.er-v{font-size:14px;line-height:1.4;white-space:pre-wrap}
+.er-opts{display:flex;flex-direction:column;gap:8px}
+.er-opt{display:flex;align-items:center;gap:8px;font-size:14px;line-height:24px;cursor:pointer}
 .er-opt input{width:20px;height:20px;margin:0;accent-color:var(--pri)}
-.er-notes{width:100%;box-sizing:border-box;min-height:96px;border:0;border-bottom:1px solid #9e9e9e;background:#f5f5f5;border-radius:2px 2px 0 0;padding:10px 12px;font:inherit;font-size:18px;resize:vertical}
+.er-notes{width:100%;box-sizing:border-box;min-height:45px;border:0;border-bottom:1px solid #9e9e9e;background:#f5f5f5;border-radius:2px 2px 0 0;padding:10px 12px;font:inherit;font-size:14px;resize:vertical}
 .er-notes:focus{outline:none;border-bottom:2px solid var(--pri)}
-.er-acts{display:flex;gap:12px;align-items:center;margin-top:24px;padding-left:240px}
+.er-err{font-size:12px;color:#d21e00;margin-top:8px}.er-row .er-err{grid-column:2}
+.er-acts{display:flex;gap:12px;align-items:center;padding-left:240px}.er-acts .er-chip{font-size:14px;padding:2px 10px}.er-acts .er-chip svg.i{width:18px;height:18px}
 .er-qr{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .qr-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;line-height:0}
 .qr-box svg{display:block}
-.er-qr b{font-size:18px}.er-qr span{font-size:15px;color:#616161;line-height:1.45}
+.er-qr b{font-size:18px}.wa-opens{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#616161}.wa-opens svg{flex:none;display:block}.lp-refl .wa-opens{font-size:12px}.er-qr span{font-size:15px;color:#616161;line-height:1.45}
 .er-next{background:#f5f5f5;border-radius:12px;padding:24px 28px;display:flex;flex-direction:column;gap:20px}
 .er-next .top{display:flex;align-items:center;gap:16px}.er-next .top>div{flex:1;min-width:0}
 .er-next .lab{font-size:14px;font-weight:600;color:#616161}
-.er-next h3{margin:4px 0 2px;font-size:22px;font-weight:600}
+.er-next h3{margin:4px 0 2px;font-size:22px;font-weight:600}.er-next .top .chip{font-size:14px;padding:2px 8px;color:#000}
 .er-next .meta{font-size:16px;color:#616161}
-.er-next .det{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px}
+.er-next .det{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:32px}
+.er-next .mrow{display:flex;align-items:center;gap:8px}.er-next .obj{margin:2px 0 0;font-size:16px;line-height:1.5;color:#000}
 .er-next .det ul{margin:8px 0 0;padding-left:22px;font-size:18px;line-height:1.45;display:flex;flex-direction:column;gap:6px}
 .er-next .det p{margin:8px 0 0;font-size:18px;line-height:1.45}
 .er-next .det .grp+.grp{margin-top:20px}
@@ -451,14 +464,16 @@ body.live{background:#fff}
 .lp-refl .hd{display:flex;align-items:center;gap:10px}.lp-refl .hd b{font-size:16px}
 .lp-refl .er-chip{font-size:14px;padding:2px 10px}.lp-refl .er-chip svg.i{width:18px;height:18px}
 .lp-refl .k{font-size:14px;font-weight:600;color:#616161}
-.lp-refl .v{font-size:16px;line-height:1.45;white-space:pre-wrap}
-.lp-refl .er-opts{flex-direction:row;flex-wrap:wrap;gap:8px 20px}.lp-refl .er-opt{font-size:15px}
-.lp-refl .er-notes{min-height:44px;font-size:15px}
+.lp-refl .v{font-size:14px;line-height:1.4;white-space:pre-wrap}
+.lp-refl .er-opts{flex-direction:column;gap:8px}.lp-refl .er-opt{font-size:14px}
+.lp-refl .er-notes{min-height:44px;font-size:14px}
 .lp-refl .btn{align-self:flex-start}
+.lp-refl .rs.saved{gap:24px}.lp-refl .grp{display:flex;flex-direction:column;gap:12px}
+.er-link{appearance:none;background:none;border:0;padding:0;font:inherit;font-size:14px;line-height:1.4;color:var(--pri);text-decoration:underline;cursor:pointer;align-self:flex-start}.er-link:hover{color:var(--pri-dark)}
 .lp-refl .er-qr{width:170px;flex:none;gap:8px}.lp-refl .er-qr b{font-size:14px}
 .lv.focus .lv-arrow{display:none}
 .lv-hnav svg.i{width:20px;height:20px;fill:currentColor}
-.lv-hnav .btn-pri{padding-right:10px}
+.lv-hnav [data-lvnav="1"]{padding-right:10px}
 .lv.fade .lv-you::after{content:'';flex:none;height:34vh}
 .lv-fade{position:absolute;left:0;right:15px;bottom:0;height:45%;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.8));pointer-events:none;z-index:2}
 .lv-card .ac{display:flex;gap:8px;flex:none}
@@ -573,8 +588,8 @@ const now=()=>Date.now(); const MIN=60000, DAY=86400000;
 function seed(){
  const taught={}; let t=now()-2*DAY; const order=[];
  ALL.forEach(l=>{ if(l.unit.id==='u1') order.push(l.id); });
- ['m-launch','m-measuring-mass','m-measuring-weight','m-measuring-volume','m-measuring-capacity','m-volume-of-irregular-objects'].forEach(id=>order.push(id));
- const NEEDS_REFL=new Set(['m-measuring-volume','m-measuring-capacity','m-volume-of-irregular-objects']);
+ ['m-launch','m-measuring-mass','m-measuring-weight'].forEach(id=>order.push(id));
+ const NEEDS_REFL=new Set(['m-measuring-mass']);
  for(let i=order.length-1;i>=0;i--){ taught[order[i]]={endedAt:t,took:36+((i*7)%9)}; t-= (i>order.length-4? 2*DAY : DAY+ (i%3)*DAY/2); }
  const reflect={}; Object.keys(taught).forEach(k=>{ if(!NEEDS_REFL.has(k)) reflect[k]={ans:'Very well',notes:'',saved:true,had:true}; });
  return {taught,reflect,active:null,setupChecked:false,mode:'presenter',speaker:'Laptop speakers',volume:60,soundTested:true,selected:null,panelOpen:false};
@@ -634,9 +649,9 @@ function renderHome(){
  const ready=L?(L.getReady||[]).filter(b=>b.text).map(b=>esc(b.text)):[], pres=L?lessonRes(L).concat(NOTES_TAB.has(L.id)&&notesRid(L.id)?[notesRid(L.id)]:[]).filter((r,i,a)=>R[r]&&a.indexOf(r)===i):[];
  let prep=L?`<div class="lp-pc"><div class="lp-ready"><b>Get ready:</b>${ready.length?`<ul>${ready.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<div class="muted">Nothing to prepare</div>'}${pres.length?`<b class="pv">Preview:</b><div class="lp-pills">${pres.map(r=>pill(r,'static')).join('')}</div>`:''}</div>${outline}</div>`:'';
  if(st==='done'){ const lid=sel, r=refl(lid), f=reflForm(lid,true);
-  const inner=r.saved?`<div class="k">${esc(REFL_Q)}</div><div class="v">${esc(r.ans||'—')}</div><div class="k">Notes</div><div class="v">${esc(r.notes||'—')}</div><button class="btn btn-sec" data-act="redit" data-rid="${lid}">Edit</button>`
-   :`<div class="k">${esc(REFL_Q)}</div>${f.opts}${f.notes}<button class="btn btn-pri" data-act="rsave" data-rid="${lid}">Save</button>`;
-  prep=`<div class="lp-refl"><div class="rs">${inner}</div><div class="er-qr"><div class="qr-box">${qrSVG(130)}</div><b>Reflect in Nectar</b></div></div>`; }
+  const inner=r.saved?`<div class="grp"><div class="k">${esc(REFL_Q)}</div><div class="v">${esc(r.ans||'—')}</div></div><div class="grp"><div class="k">${esc(REFL_HOW)}</div><div class="v">${esc(r.notes||'—')}</div></div><button class="er-link" data-act="redit" data-rid="${lid}">Edit response</button>`
+   :`<div class="k">${esc(REFL_Q)}</div>${f.opts}<div class="k">${esc(REFL_HOW)}</div>${f.notes}<button class="btn btn-pri" data-act="rsave" data-rid="${lid}">Save</button>`;
+  prep=`<div class="lp-refl"><div class="rs${r.saved?' saved':''}">${inner}</div><div class="er-qr"><div class="qr-box">${qrSVG(130)}</div><b>Reflect with Nectar</b>${WA_OPENS(14)}</div></div>`; }
  const list=unitListHTML(sel);
 $('#app').innerHTML=`${appbar()}
  <div class="page">
@@ -653,16 +668,20 @@ $('#app').innerHTML=`${appbar()}
  </div>`;
  const box=$('#lplist'), row=box.querySelector('.li-row.sel'); box.style.maxHeight=$('.lp-main').offsetHeight+'px'; if(row){ box.style.scrollBehavior='auto'; box.scrollTop=row.offsetTop-box.clientHeight/2+row.offsetHeight/2; box.style.scrollBehavior=''; }
 }
-function unitListHTML(sel){ const un=byId(sel).unit;
+function unitListHTML(sel){ return lessonRowsHTML(byId(sel).unit,sel); }
+function lessonRowsHTML(un,sel){
  return un.lessons.map(x=>{const s=status(x.id); const f=x.id===featuredId();
    const badge=s==='done'?(needRefl(x.id)?`<span class="badge refl" title="Reflection needed">${I('bulb')}</span>`:`<span class="badge done">${I('check')}</span>`):s==='live'?`<span class="badge live">${x.num}</span>`:`<span class="badge${f?' next':''}">${x.num}</span>`;
-   const sub=s==='done'?`Completed ${ago(S.taught[x.id].endedAt)}`:s==='live'?'In progress':f?'Next':'';
+   const sub=s==='live'?'In progress':s!=='done'&&f?'Next':'';
    return `<div class="li-row${x.id===sel?' sel':''}" data-pick="${x.id}">${badge}<div class="tx"><span class="ttl">${esc(x.title)}</span>${sub?`<span class="s">${sub}</span>`:''}</div></div>`;}).join('');
 }
+function ppUnitsHTML(sel){ const cur=byId(sel).unit; S.pvUnits=S.pvUnits||{}; if(S.pvUnits[cur.id]===undefined) S.pvUnits[cur.id]=true;
+ return D.units.map(un=>{ const open=!!S.pvUnits[un.id]; const m=un.title.match(/^(Unit \d+):\s*(.*)$/); const n=m?m[1]:'', t=m?m[2]:un.title;
+  return `<button class="pp-unit${open?' open':''}" data-unitx="${un.id}" aria-expanded="${open}"><span class="tx">${n?`<span class="n">${esc(n)}</span>`:''}<b>${esc(t)}</b></span>${I(open?'less':'down')}</button>${open?`<div class="pp-lessons">${lessonRowsHTML(un,sel)}</div>`:''}`; }).join(''); }
 function listHTML(sel){
  return D.units.map(un=>`<div class="ugroup" data-u="${un.id}"><div class="unit"><span>${esc(un.title)}</span><button class="icon-btn sm ujump" data-act="units" aria-label="Jump to a unit" title="Jump to a unit">${I('list')}</button></div>`+un.lessons.map(x=>{const s=status(x.id); const f=x.id===featuredId();
    const badge=s==='done'?(needRefl(x.id)?`<span class="badge refl" title="Reflection needed">${I('bulb')}</span>`:`<span class="badge done">${I('check')}</span>`):s==='live'?`<span class="badge live">${x.num}</span>`:`<span class="badge${f?' next':''}">${x.num}</span>`;
-   const sub=s==='done'?`Completed ${ago(S.taught[x.id].endedAt)}`:s==='live'?'In progress':f?'Next':'';
+   const sub=s==='live'?'In progress':s!=='done'&&f?'Next':'';
    return `<div class="li-row${x.id===sel?' sel':''}" data-pick="${x.id}">${badge}<div class="tx"><span class="ttl">${esc(x.title)}</span>${sub?`<span class="s">${sub}</span>`:''}</div></div>`;}).join('')+'</div>').join('');
 }
 function appbar(){ return `<header class="appbar"><div class="brand">${I('menu')} Coach</div><nav class="tabs"><span class="tab active">${I('dash')}Class home</span><span class="tab">${I('book')}Courses</span><span class="tab">${I('book')}Lessons</span><span class="tab">${I('quiz')}Quizzes</span><span class="tab">${I('person')}Learners</span><span class="tab">${I('group')}Groups</span></nav><div class="user" id="user">${I('person')} username<div class="menu" id="umenu"><button data-act="reset">Reset prototype</button></div></div></header>`; }
@@ -827,12 +846,12 @@ function lvBar(L,mode){ const a=S.active, res=lessonRes(L), cur=a.sharing;
   ${res.length?`<div class="tb-grp vol">${I('vol')}<input type="range" min="0" max="100" value="${S.volume}" data-vol aria-label="Volume"><button class="icon-btn on-blue sm" data-volstep="-10" aria-label="Turn volume down">${I('minus')}</button><button class="icon-btn on-blue sm" data-volstep="10" aria-label="Turn volume up">${I('plus')}</button></div>
   <div class="tb-slotwrap"><button class="tb-slot" data-act="slot">${cur?kindIcon(R[cur].kind):''}<span class="rtx"><span>On the projector</span><b>${cur?esc(R[cur].title):'Nothing shared'}</b></span>${I(S.slotOpen?'less':'down')}</button>${menu}</div>`:''}
   <button class="btn btn-white" data-act="end">End lesson</button></header>`; }
-function pvBar(L){ return `<header class="pv-bar"><button class="icon-btn" data-act="home" aria-label="Back to class home" title="Back to class home">${I('back')}</button><span class="pv-title">${esc(L.title)}</span><span class="lv-sp"></span>${status(L.id)==='done'?'<button class="btn btn-sec" data-act="restart">Restart lesson</button>':'<button class="btn btn-pri" data-act="start">Start lesson</button>'}<button class="icon-btn pv-list${S.pvPanel?' on':''}" data-act="pvpanel" aria-label="Lesson plans" title="Lesson plans">${I('list')}</button></header>`; }
+function pvBar(L){ return `<header class="pv-bar"><button class="icon-btn" data-act="home" aria-label="Back to class home" title="Back to class home">${I('back')}</button><span class="pv-title">${esc(L.title)}</span><span class="lv-sp"></span>${status(L.id)==='done'?'<button class="btn btn-sec" data-act="restart">Restart lesson</button>':'<button class="btn btn-pri" data-act="start">Start lesson</button>'}${S.pvPanel?'':`<button class="icon-btn pv-list" data-act="pvpanel" aria-label="Open lesson plans" aria-expanded="false" title="Lesson plans">${I('menu')}</button>`}</header>`; }
 function lvTimes(L,secs){ const n=secs.length, tot=L.minutes||40; return secs.map((x,i)=>{ let f=x.from, e=x.to; if(f==null||e==null){ f=Math.round(tot*i/n); e=Math.round(tot*(i+1)/n); } return [f,e]; }); }
 // sections: -1 = Overview (untimed), 0..n-1 = timed sections
 function lvTimeline(secs,curS){ const L=full(lvRender._id), T=lvTimes(L,secs), pv=lvMode==='preview'; const a=pv?null:S.active; const m=pv?0:Math.floor(elapsed(a)/60000);
  let ei=0; T.forEach((t,i)=>{ if(m>=t[0]) ei=i; }); const frac=i=>{ const [f,e]=T[i]; return Math.max(0,Math.min(1,(m-f)/Math.max(1,e-f))); };
- const late=i=>curS>=0&&i>curS;
+ const late=i=>!pv&&curS>=0&&i>curS;
  const ov=`<button class="lv-seg ov${curS<0?' on':''}" data-lvsec="-1" title="Overview"><span class="lb">Overview</span><span class="lv-trw"><span class="lv-trk"></span></span></button>`;
  const tot=L.minutes||T[T.length-1][1], mLab=m>tot?tot+'m+':m+'m';
  const isDone=pv&&status(L.id)==='done'; const segs=secs.map((x,i)=>{ const on=i===curS, fr=isDone?1:pv?0:frac(i); const now=!pv&&i===ei?`<span class="lv-now${late(i)?' late':''}${a.pausedAt?' paused':''}" style="left:${fr*100}%;transform:translate(${-fr*100}%,-50%)">${mLab}</span>`:'';
@@ -843,34 +862,37 @@ const lvStepsChip=n=>`<span class="lv-chip2 s">${n} step${n===1?'':'s'}</span>`;
 const lvStartBtn=()=>'';
 const QRM='11111110101110101010101111111,10000010000100101110101000001,10111010110111011111001011101,10111010010001111110001011101,10111010001000100010001011101,10000010111100100110001000001,11111110101010101010101111111,00000000011100001010100000000,10100011011100110000100100101,10110100100101111011101100011,00111110000011110011111111101,11101100100000000000010101000,00001011110011101001001000001,01100101101111011001111100011,00010111101000010001011000001,10010001010001010010101000000,11000110010011010010111100001,01000001000110011101101100111,11100111110011111001000011001,00101101101000111010001100000,11010010011011101001111111010,00000000100111111010100011101,11111110100100010010101010001,10000010011001001001100010011,10111010001011011011111111001,10111010010011011100010011101,10111010101100111001010010011,10000010011101001011110011000,11111110101010011000101001001'.split(',');
 const qrSVG=n=>{ let d=''; QRM.forEach((r,y)=>{ for(let x=0;x<r.length;x++) if(r[x]==='1') d+=`M${x} ${y}h1v1h-1z`; }); return `<svg viewBox="0 0 29 29" width="${n}" height="${n}" shape-rendering="crispEdges" aria-label="QR code to reflect in Nectar" role="img"><path d="${d}" fill="#212121"/></svg>`; };
-const REFL_Q='How well did learners understand today’s lesson?', REFL_OPTS=['Very well','Somewhat well','Somewhat not well','Not very well'];
+const WA_GLYPH=n=>`<svg class="wa" viewBox="0 0 720 720" width="${n}" height="${n}" aria-hidden="true"><path fill="#25d366" d="M360,0C161.18,0,0,161.18,0,360c0,65.41,17.45,126.75,47.94,179.61L0,720l187.02-44.21c51.34,28.18,110.28,44.21,172.98,44.21,198.82,0,360-161.18,360-360S558.82,0,360,0ZM360,655.52c-60.17,0-116.13-17.98-162.82-48.87l-110.49,28.14,30.99-105.61c-33.53-47.93-53.2-106.26-53.2-169.19,0-163.21,132.31-295.52,295.52-295.52s295.52,132.31,295.52,295.52-132.31,295.52-295.52,295.52Z"/><path fill="#25d366" d="M444.35,407.52l87.1,41.06c4,1.88,6.56,5.94,6.2,10.34-.94,11.46-5.54,34.43-26.13,55.02-58.12,58.12-162.49-7.64-166.74-10.18-25.67-13.79-50.06-32.24-73.19-55.36-23.12-23.12-41.58-47.52-55.37-73.19-2.55-4.24-68.31-108.61-10.18-166.74,20.59-20.59,43.56-25.19,55.02-26.13,4.41-.36,8.46,2.2,10.34,6.2l41.07,87.1c1.94,4.12,1.09,9.02-2.13,12.24l-30.61,30.61c-6.62,6.62-8.56,16.93-4,25.11,11.17,20.03,26.19,39.32,43.59,57.07,17.75,17.4,37.04,32.43,57.07,43.59,8.18,4.56,18.48,2.62,25.11-4l30.61-30.61c3.22-3.22,8.12-4.08,12.24-2.13Z"/></svg>`;
+const WA_LOGO=h=>`<svg class="wa-logo" viewBox="0 0 1487.13 346" height="${h}" width="${Math.round(h*1487.13/346)}" role="img" aria-label="WhatsApp"><path fill="#25d366" d="M1127.34,188.81l21.43-65.42,21.65,65.42h-43.08ZM1428.25,229.87c-15.56,0-24.36-10.83-24.36-32.93v-5.64c0-20.08,9.25-32.26,25.26-32.26,13.08,0,23.68,9.25,23.68,34.96s-9.7,35.87-24.59,35.87ZM1370.28,297.09h33.38v-55.94c8.12,10.83,20.08,15.79,32.93,15.79,31.13,0,50.53-24.36,50.53-63.84s-16.69-61.13-48.27-61.13c-15.56,0-27.29,5.64-36.09,17.37v-13.76h-32.48v161.51ZM1296.75,229.87c-15.56,0-24.36-10.83-24.36-32.93v-5.64c0-20.08,9.25-32.26,25.26-32.26,13.08,0,23.68,9.25,23.68,34.96s-9.7,35.87-24.59,35.87ZM1238.77,297.09h33.38v-55.94c8.12,10.83,20.08,15.79,32.93,15.79,31.13,0,50.53-24.36,50.53-63.84s-16.69-61.13-48.27-61.13c-15.56,0-27.29,5.64-36.09,17.37v-13.76h-32.48v161.51ZM1070.95,253.32h35.64l11.96-35.64h60.68l11.96,35.64h36.77l-57.52-161.06h-41.73l-57.75,161.06ZM1014.33,256.93c34.06,0,51.43-13.99,51.43-36.99s-10.83-32.48-41.96-37.67l-14.66-2.48c-12.63-2.03-16.47-6.09-16.47-12.63s4.96-11.73,19.17-11.73c13.31,0,18.72,4.96,20.98,17.59h31.13c-1.8-26.84-18.95-41.05-52.11-41.05-30.9,0-50.75,13.31-50.75,36.09s13.31,31.58,43.08,36.54l13.53,2.26c12.41,2.03,15.34,6.54,15.34,13.31,0,7.89-5.19,12.86-19.4,12.86s-22.33-5.41-23.68-17.82h-31.81c1.13,29.32,22.56,41.73,56.17,41.73ZM921.85,256.03c10.38,0,20.98-2.93,27.29-7.22v-25.26c-6.32,3.61-12.41,5.41-18.05,5.41-9.7,0-14.89-4.06-14.89-16.47v-50.75h32.93v-26.17h-32.93v-32.48h-29.78v18.05c0,10.15-2.48,14.44-12.63,14.44h-8.8v26.17h17.82v51.88c0,27.29,10.38,42.41,39.02,42.41ZM796.89,233.47c-10.83,0-16.92-4.74-16.92-13.08,0-9.47,6.99-13.99,23.23-16.69,9.02-1.58,16.02-3.38,21.43-7.22v11.5c0,15.56-11.05,25.49-27.75,25.49ZM788.31,256.93c17.37,0,29.55-7.22,39.02-17.82,1.13,5.64,3.16,10.38,5.86,14.21h31.58c-5.64-8.8-8.12-21.88-8.12-39.25v-37.67c0-27.97-14.89-44.44-50.08-44.44-31.13,0-49.4,12.86-53.01,41.05h30.45c1.8-10.83,8.35-17.14,21.43-17.14,12.18,0,19.17,4.96,19.17,13.53s-5.19,11.5-28.2,14.89c-25.04,3.61-48.05,12.63-48.05,37.9,0,22.56,16.02,34.74,39.93,34.74ZM625.23,253.32h33.38v-69.02c0-8.12,2.03-11.96,6.99-16.92,4.96-4.96,11.5-7.67,18.5-7.67,11.05,0,16.92,6.09,16.92,20.98v72.63h33.38v-78.95c0-27.29-13.53-42.41-39.02-42.41-13.08,0-25.26,4.06-36.77,17.59v-57.29h-33.38v161.06ZM444.09,253.32h36.77l26.62-116.17,27.07,116.17h37.22l42.63-161.06h-36.99l-25.26,118.87-27.07-117.97h-33.38l-27.52,118.42-25.26-119.33h-38.12l43.31,161.06Z"/><path fill="#25d366" d="M173,0C77.45,0,0,77.45,0,173c0,31.43,8.38,60.91,23.04,86.31L0,346l89.87-21.25c24.67,13.54,53,21.25,83.13,21.25,95.55,0,173-77.45,173-173S268.55,0,173,0ZM173,315.01c-28.91,0-55.81-8.64-78.24-23.48l-53.1,13.52,14.89-50.75c-16.11-23.03-25.56-51.06-25.56-81.3,0-78.43,63.58-142.01,142.01-142.01s142.01,63.58,142.01,142.01-63.58,142.01-142.01,142.01Z"/><path fill="#25d366" d="M213.54,195.84l41.86,19.73c1.92.91,3.15,2.85,2.98,4.97-.45,5.51-2.66,16.55-12.56,26.44-27.93,27.93-78.09-3.67-80.13-4.89-12.34-6.63-24.06-15.49-35.17-26.61-11.11-11.11-19.98-22.84-26.61-35.17-1.22-2.04-32.82-52.19-4.89-80.13,9.9-9.9,20.93-12.1,26.44-12.56,2.12-.17,4.07,1.06,4.97,2.98l19.73,41.86c.93,1.98.52,4.33-1.02,5.88l-14.71,14.71c-3.18,3.18-4.12,8.13-1.92,12.06,5.37,9.63,12.59,18.9,20.95,27.43,8.53,8.36,17.8,15.58,27.43,20.95,3.93,2.19,8.88,1.26,12.06-1.92l14.71-14.71c1.55-1.55,3.9-1.96,5.88-1.02Z"/></svg>`;
+const WA_OPENS=h=>`<span class="wa-opens">Opens in ${WA_LOGO(h)}</span>`;
+const REFL_Q='How well did learners understand today’s lesson?', REFL_HOW='How do you know? (Optional)', REFL_OPTS=['Very well','Somewhat well','Somewhat not well','Not very well'];
 const NEXT_REMIND={'m-behaviour-of-objects-with-water':'Keep density records for next lesson.'};
 const refl=id=>{ S.reflect=S.reflect||{}; return S.reflect[id]||(S.reflect[id]={ans:'',notes:'',saved:false}); };
 const okChip=t=>`<span class="er-chip ok">${I('check')}${esc(t)}</span>`;
 function reflForm(id,compact){ const r=refl(id); const opts=`<div class="er-opts" role="radiogroup" aria-label="${esc(REFL_Q)}">${REFL_OPTS.map(o=>`<label class="er-opt"><input type="radio" name="rf-${id}" value="${esc(o)}"${r.ans===o?' checked':''}>${esc(o)}</label>`).join('')}</div>`;
- const notes=`<textarea class="er-notes" id="rn-${id}" placeholder="${compact?'Notes (optional)':'What did you notice?'}" aria-label="Notes (optional)">${esc(r.notes)}</textarea>`;
+ const notes=`<textarea class="er-notes" rows="1" id="rn-${id}" placeholder="Explain your answer" aria-label="${esc(REFL_HOW)}">${esc(r.notes)}</textarea>`;
  return {opts,notes}; }
-function timeSpent(id){ const L=full(id), t=S.taught[id]; if(!t) return ''; const tot=L&&L.minutes||40; return t.took>tot?`Time spent: Over ${tot} minutes`:`Time spent: ${t.took} minute${t.took===1?'':'s'}`; }
+function timeSpent(id){ const L=full(id), t=S.taught[id]; if(!t) return ''; const tot=L&&L.minutes||40; return t.took>tot?`Over ${tot} minutes`:`${t.took} minute${t.took===1?'':'s'}`; }
 function lvDoneHTML(L){ const id=L.id, r=refl(id), f=reflForm(id);
- const body=r.saved?`<div class="er-row"><div class="er-k">${esc(REFL_Q)}</div><div class="er-v">${esc(r.ans||'—')}</div></div><div class="er-row"><div class="er-k">Notes</div><div class="er-v">${esc(r.notes||'—')}</div></div><div class="er-acts"><button class="btn btn-sec" data-act="redit" data-rid="${id}">Edit</button>${okChip('Saved')}</div>`
-  :`<div class="er-row"><div class="er-k">${esc(REFL_Q)}</div>${f.opts}</div><div class="er-row"><div class="er-k">Notes (optional)</div>${f.notes}</div><div class="er-acts"><button class="btn btn-pri" data-act="rsave" data-rid="${id}">Save</button></div>`;
- const row1=`<div class="lv-cols"><div class="lv-you er-left"><div class="er-title"><h2>${esc(L.title)}</h2>${okChip('Completed')}<span class="er-chip t">${LI('clock')}${esc(timeSpent(id))}</span></div>${body}</div>
-  <aside class="lv-lrn er-qr"><div class="qr-box">${qrSVG(180)}</div><b>Reflect in Nectar</b><span>Scan with your phone to open this lesson plan in Nectar.</span></aside></div>`;
+ const body=r.saved?`<div class="er-row"><div class="er-k">${esc(REFL_Q)}</div><div class="er-v">${esc(r.ans||'—')}</div></div><div class="er-row"><div class="er-k">${esc(REFL_HOW)}</div><div class="er-v">${esc(r.notes||'—')}</div></div><button class="er-link" data-act="redit" data-rid="${id}">Edit response</button>`
+  :`<div class="er-row"><div class="er-k">${esc(REFL_Q)}</div>${f.opts}</div><div class="er-row"><div class="er-k">${esc(REFL_HOW)}</div>${f.notes}</div><div class="er-acts"><button class="btn btn-pri" data-act="rsave" data-rid="${id}">Save</button></div>`;
+ const row1=`<section class="er-sum er-grid" aria-label="Lesson summary"><div class="er-main"><div class="er-title"><h2>${esc(L.title)}</h2>${okChip('Completed')}</div><div class="er-left"><div class="er-row"><div class="er-k">Time spent</div><div class="er-v">${esc(timeSpent(id))}</div></div>${body}</div></div>
+  <aside class="er-qr er-card"><div class="qr-box">${qrSVG(103)}</div><b>Reflect with Nectar</b><span>Scan with your phone to open this lesson plan in Nectar.</span>${WA_OPENS(18)}</aside></section>`;
  const nx=ALL[idx(id)+1], N=nx&&full(nx.id);
- const row2=N?`<section class="er-next" aria-label="Coming up next"><div class="top"><div><div class="lab">Coming up next</div><h3>Lesson ${nx.num} · ${esc(nx.title)}</h3><div class="meta">${nx.period?`Period ${esc(nx.period)} · `:''}${N.minutes} minutes</div></div><button class="btn btn-pri" data-act="opennext" data-nid="${nx.id}">Open lesson plan</button></div>
+ const row2=N?`<section class="er-next" aria-label="Coming up next"><div class="top"><div><div class="mrow"><span class="chip">Next</span><span class="meta">${N.minutes} min</span></div><h3>Lesson ${nx.num}: ${esc(nx.title)}</h3>${nx.objective?`<p class="obj">${esc(nx.objective.replace(/^./,c=>c.toUpperCase()))}</p>`:''}</div><button class="btn btn-pri" data-act="opennext" data-nid="${nx.id}">Open lesson plan</button></div>
   <div class="det"><div class="grp"><div class="lab">What to get ready</div><ul>${(N.getReady||[]).filter(b=>b.text).map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul></div><div>${lessonRes(N).filter(x=>R[x]).length?`<div class="grp"><div class="lab">Preview before the lesson</div><div class="lp-pills" style="margin-top:8px">${lessonRes(N).filter(x=>R[x]).map(x=>pill(x,'static')).join('')}</div></div>`:''}${NEXT_REMIND[nx.id]?`<div class="grp"><div class="lab">Remind learners</div><p>${esc(NEXT_REMIND[nx.id])}</p></div>`:''}</div></div></section>`:'';
  return `<div class="lv-done">${row1}${row2}</div>`; }
 function lvOverviewHTML(L){ const obj=L.objectives||[]; const ready=(L.getReady||[]).filter(b=>b.text); const pres=lessonRes(L).filter(r=>R[r]);
  const setup=`<aside class="lv-lrn lv-setup"><div class="lv-lab">Your setup <button class="link" data-act="checksetup">Edit</button></div>
    <div class="su-row"><b>Projector</b><span class="ok">${I('check')}</span><span>Connected · ${S.mode==='presenter'?'Presenter view':'Mirror screen'}</span></div>
    <div class="su-row"><b>Sound</b>${S.soundTested?`<span class="ok">${I('check')}</span>`:'<span class="no"></span>'}<span>${esc(S.speaker||'Laptop speakers')}</span></div></aside>`;
- return `<div class="lv-cols"><div class="lv-you ov" id="lvyou"><div class="lv-head" id="lvhead"><div class="hl"><h2>Overview</h2>${status(L.id)==='done'?'':lvTimeChip('Total duration: '+L.minutes+' minutes')}</div>${lvStartBtn()}${lvHNav(-1,lvRender._n)}</div>
+ return `<div class="lv-sec"><div class="lv-head" id="lvhead"><div class="hl"><h2>Overview</h2>${status(L.id)==='done'?'':lvTimeChip('Total duration: '+L.minutes+' minutes')}</div>${lvStartBtn()}${lvHNav(-1,lvRender._n)}</div><div class="lv-cols"><div class="lv-you ov" id="lvyou">
    <div class="lv-fact"><div class="lv-k">Objective${obj.length>1?'s':''}</div><div class="lv-obj">${obj.length>1?`Learners will be able to:<ul>${obj.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:esc('Learners will be able to '+(obj[0]||'').replace(/^./,c=>c.toLowerCase()))}</div></div>
    ${L.connect&&L.connect.length?`<div class="lv-fact"><div class="lv-k">Say this to connect today’s lesson to our driving question</div>${lvSay(lvText(L.connect))}</div>`:''}
    ${L.choose&&L.choose.length?`<div class="lv-fact"><div class="lv-k">What learners choose today</div><div class="lv-choose">${esc(lvText(L.choose))}</div></div>`:''}
    ${ready.length?`<div class="lv-fact"><div class="lv-k">What to get ready before the lesson</div><ul class="lv-ready">${ready.map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul></div>`:''}
    ${pres.length?`<div class="lv-fact"><div class="lv-k">Preview before the lesson</div><div class="lp-pills">${pres.map(r=>pill(r,'static')).join('')}</div></div>`:''}
-  </div>${setup}</div>`; }
+  </div>${setup}</div></div>`; }
 function lvRender(id){
  const live=status(id)==='live'; lvMode=live?'live':'preview'; lvRender._id=id;
  document.body.classList.add('white','live'); const L=full(id); const secs=lvSections(L);
@@ -879,22 +901,22 @@ function lvRender(id){
  let main;
  if(cs<0) main=(!live&&status(id)==='done'?lvDoneHTML(L):'')+lvOverviewHTML(L);
  else { const s=secs[cs];
-  main=`<div class="lv-cols"><div class="lv-you" id="lvyou"><div class="lv-head" id="lvhead"><div class="hl"><h2>${esc(s.name)}</h2>${s.from!=null?lvTimeChip(`${s.to-s.from} minute${s.to-s.from===1?'':'s'}`):''}</div>${lvStartBtn()}${lvHNav(cs,secs.length)}</div><div class="lv-stepsrow">${lvStepsChip(s.steps.length)}</div>${s.steps.join('')}${live&&cs===secs.length-1?'<div class="lv-endrow"><button class="btn btn-pri" data-act="end">End lesson</button></div>':''}</div>
-   ${s.learners.length?`<aside class="lv-lrn"><div class="lv-lab">${LI('people')}Learners</div><ul>${s.learners.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></aside>`:''}</div>`; }
+  main=`<div class="lv-sec"><div class="lv-head" id="lvhead"><div class="hl"><h2>${esc(s.name)}</h2>${s.from!=null?lvTimeChip(`${s.to-s.from} minute${s.to-s.from===1?'':'s'}`):''}</div>${lvStartBtn()}${lvHNav(cs,secs.length)}</div><div class="lv-cols"><div class="lv-you" id="lvyou"><div class="lv-stepsrow">${lvStepsChip(s.steps.length)}</div>${s.steps.join('')}${live&&cs===secs.length-1?'<div class="lv-endrow"><button class="btn btn-pri" data-act="end">End lesson</button></div>':''}</div>
+   ${s.learners.length?`<aside class="lv-lrn"><div class="lv-lab">${LI('people')}Learners</div><ul>${s.learners.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></aside>`:''}</div></div>`; }
  const prev=cs>-1, next=cs<secs.length-1;
- const panel=!live&&S.pvPanel?`<aside class="sidepanel pv-sp" id="sidepanel"><div class="sp-head"><span>Lesson plans</span><button class="icon-btn" data-act="pvpanel" aria-label="Close lesson plans">${I('close')}</button></div><div class="sp-list" id="splist">${listHTML(id)}</div></aside>`:'';
+ const panel=!live&&S.pvPanel?`<aside class="pv-panel" id="sidepanel" aria-label="Lesson plans"><div class="pp-head"><span>Lesson plans</span><button class="icon-btn" data-act="pvpanel" aria-label="Close lesson plans" aria-expanded="true" title="Close lesson plans">${I('menu')}</button></div><div class="pp-list" id="splist">${ppUnitsHTML(id)}</div></aside>`:'';
  const key=id+':'+cs, ob=$('#lvbody'), keep=ob&&lvRender._key===key?ob.scrollTop:0; lvRender._key=key;
  const foc=true, fade=lvFocus(id)&&cs>=0; lvRender._foc=foc;
- $('#app').innerHTML=`<div class="lv${live?'':' preview'}${foc?' focus':''}${fade?' fade':''}" id="lv">${live?lvBar(L,'slides'):pvBar(L)}${lvTimeline(secs,cs)}<div class="lv-main"><div class="lv-body" id="lvbody">${main}</div>${fade?'<div class="lv-fade" aria-hidden="true"></div>':''}
+ $('#app').innerHTML=`<div class="lv${live?'':' preview'}${!live&&S.pvPanel?' pp-open':''}${foc?' focus':''}${fade?' fade':''}" id="lv">${live?lvBar(L,'slides'):pvBar(L)}${lvTimeline(secs,cs)}<div class="lv-main"><div class="lv-body" id="lvbody">${main}</div>${fade?'<div class="lv-fade" aria-hidden="true"></div>':''}
   ${prev?`<button class="lv-arrow l" data-lvnav="-1" aria-label="Previous section"><span class="b">${LI('chevl')}</span><span>Previous</span></button>`:''}
   ${next?`<button class="lv-arrow r" data-lvnav="1" aria-label="Next section"><span class="b">${LI('chevr')}</span><span>Next</span></button>`:''}</div>${panel}</div>`;
  const nb=$('#lvbody'); if(nb&&keep) nb.scrollTop=keep;
- const sp=$('#splist'); if(sp){ const r=sp.querySelector('.li-row.sel'); if(r) sp.scrollTop=r.offsetTop-sp.clientHeight/2+r.offsetHeight/2; }
+ { const hh=$('#lvhead'); if(nb&&hh) nb.style.setProperty('--lvhh',hh.offsetHeight+'px'); }
+ const sp=$('#splist'); if(sp&&lvRender._keepSp==null){ const r=sp.querySelector('.li-row.sel'); if(r) sp.scrollTop=r.offsetTop-sp.clientHeight/2+r.offsetHeight/2; } lvRender._keepSp=null;
 }
 /* ---- focus mode: scroll with bottom fade (test on Measuring volume, live only) ---- */
-const LV_FOCUS=new Set(['m-measuring-volume']);
-const lvFocus=id=>LV_FOCUS.has(id)&&status(id)==='live';
-const lvHNav=(cs,n)=>`<div class="lv-hnav"><button class="btn btn-sec" data-lvnav="-1" aria-label="Previous section"${cs<0?' disabled':''}>Previous</button><button class="btn btn-pri" data-lvnav="1" aria-label="Next section"${cs>=n-1?' disabled':''}>Next${LI('chevr')}</button></div>`;
+const lvFocus=id=>status(id)==='live';
+const lvHNav=(cs,n)=>`<div class="lv-hnav"><button class="btn btn-sec" data-lvnav="-1" aria-label="Previous section"${cs<0?' disabled':''}>Previous</button><button class="btn ${lvMode==='preview'&&status(lvRender._id)!=='done'?'btn-sec':'btn-pri'}" data-lvnav="1" aria-label="Next section"${cs>=n-1?' disabled':''}>Next${LI('chevr')}</button></div>`;
 function lvGo(delta,abs){ const id=lvRender._id; if(!id) return; const n=lvRender._n; const cur=lvRender._tl[1]; let s=abs!=null?abs:cur+delta; s=Math.max(-1,Math.min(n-1,s)); if(s===cur&&abs==null) return;
  if(status(id)==='live'){ S.active.pos={s,k:0}; S.slotOpen=false; } else S.pv={id,s};
  save(); lvRender(id); const b=$('#lvbody'); if(b) b.scrollTop=0; }
@@ -929,6 +951,7 @@ new MutationObserver(()=>requestAnimationFrame(updateAllStuck)).observe(document
 window.addEventListener('resize',updateAllStuck);
 setTimeout(updateAllStuck,0); window.addEventListener('load',updateAllStuck);
 document.addEventListener('scroll',e=>{ if(e.target!==document && !(e.target.closest&&e.target.closest('#unitmenu'))) closeUnitMenu(); },true);
+document.addEventListener('change',e=>{ const g=e.target.closest&&e.target.closest('.er-opts.err'); if(!g) return; g.classList.remove('err'); g.removeAttribute('aria-invalid'); const m=g.nextElementSibling; if(m&&m.classList.contains('er-err')) m.remove(); const lab=g.previousElementSibling; if(lab) lab.classList.remove('err'); });
 document.addEventListener('click',e=>{
  if(S.slotOpen&&!e.target.closest('.tb-slotwrap')){ S.slotOpen=false; save(); rerender(); return; }
  if(!e.target.closest('#unitmenu,[data-act="units"]')) closeUnitMenu();
@@ -940,6 +963,7 @@ document.addEventListener('click',e=>{
  if(d.showme){ showMe(d.showme); return; }
  if(d.unit){ jumpUnit(d.unit); return; }
  if(t.id==='user'||t.closest('#user')&&!d.act){ $('#umenu').classList.toggle('open'); return; }
+ if(d.unitx){ S.pvUnits=S.pvUnits||{}; S.pvUnits[d.unitx]=!S.pvUnits[d.unitx]; const sp=$('#splist'), st=sp?sp.scrollTop:0; lvRender._keepSp=st; save(); rerender(); const sp2=$('#splist'); if(sp2) sp2.scrollTop=st; const b=document.querySelector(`[data-unitx="${d.unitx}"]`); if(b) b.focus(); return; }
  if(d.pick&&location.hash.startsWith('#/lesson/')){ if(full(d.pick)) go('#/lesson/'+d.pick); else toast('This lesson plan isn’t in the prototype'); return; }
  if(d.pick){ S.selected=d.pick; save(); const st=$('#lplist').scrollTop; renderHome(); $('#lplist').scrollTop=st; return; }
  if(d.nav){ const cur=S.selected&&byId(S.selected)?S.selected:featuredId(); const n=ALL[idx(cur)+(+d.nav)]; if(n){ S.selected=n.id; save(); renderHome(); } return; }
@@ -970,12 +994,14 @@ document.addEventListener('click',e=>{
  else if(act==='floatmin'){ S.floatMin=!S.floatMin; save(); rerender(); }
  else if(act==='panel'){ S.panelOpen=S.panelOpen===false; save(); rerender(); }
  else if(act==='end'){ endLesson(); }
- else if(act==='rsave'){ const id=t.dataset.rid, r=refl(id); const c=document.querySelector(`input[name="rf-${id}"]:checked`); r.ans=c?c.value:''; const n=document.getElementById('rn-'+id); r.notes=n?n.value.trim():''; r.saved=true; r.had=true; if(!/^#\/lesson\//.test(location.hash)) S.selected=id; save(); rerender(); toast('Reflection saved'); }
+ else if(act==='rsave'){ const id=t.dataset.rid, r=refl(id); const c=document.querySelector(`input[name="rf-${id}"]:checked`);
+  if(!c){ const g=document.querySelector(`input[name="rf-${id}"]`).closest('.er-opts'); g.classList.add('err'); g.setAttribute('aria-invalid','true');   if(!g.nextElementSibling||!g.nextElementSibling.classList.contains('er-err')){ const m=document.createElement('div'); m.className='er-err'; m.id='re-'+id; m.setAttribute('role','alert'); m.textContent='Choose an answer'; g.after(m); g.setAttribute('aria-describedby',m.id); }
+   g.querySelector('input').focus(); return; } r.ans=c?c.value:''; const n=document.getElementById('rn-'+id); r.notes=n?n.value.trim():''; r.saved=true; r.had=true; if(!/^#\/lesson\//.test(location.hash)) S.selected=id; save(); rerender(); toast('Saved'); }
  else if(act==='redit'){ refl(t.dataset.rid).saved=false; save(); rerender(); }
  else if(act==='opennext'){ const nid=t.dataset.nid; S.pv={id:nid,s:-1}; save(); go('#/lesson/'+nid); }
  else if(act==='fullplan'){ S.slotOpen=false; go('#/lesson/'+S.active.id+'/plan'); }
  else if(act==='slides'){ S.slotOpen=false; go('#/lesson/'+S.active.id); }
- else if(act==='pvpanel'){ S.pvPanel=!S.pvPanel; save(); rerender(); }
+ else if(act==='pvpanel'){ S.pvPanel=!S.pvPanel; save(); rerender(); const b=S.pvPanel?document.querySelector('.pp-head .icon-btn'):document.querySelector('.pv-list'); if(b) b.focus(); }
  else if(act==='lvnotes'){ S.lvNotes=!S.lvNotes; S.slotOpen=false; lvRender(S.active.id); }
  else if(act==='lvinfo'){ S.lvInfo=true; S.slotOpen=false; rerender(); }
  else if(act==='lvinfo-close'){ S.lvInfo=false; rerender(); }
