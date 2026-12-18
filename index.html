@@ -795,7 +795,7 @@ div.ck-row{cursor:default}div.ck-row .ck-t{cursor:default}
 .pa-row.pa-od{background:#fff3e8;border-left:4px solid #E56A00;padding-left:12px;padding-right:8px;margin:2px 0;border-bottom:0}
 .pa-od .pa-tx>span{font-weight:600}
 .pa-lt{flex:0 1 auto}.pa-view{margin-left:auto}
-.pa-soon{font-size:14px;font-weight:600;color:#a14a00;white-space:nowrap;flex:none}
+.pa-soon{font-size:14px;font-weight:600;color:#a14a00;white-space:nowrap;flex:none}.pa-ls .pa-soon{margin-left:auto}.pa-soon+.pa-view{margin-left:0}
 .v5-mins{font-size:14px;color:#666}
 .v5-meta .chip{align-self:center}
 .v5-toc{flex:none}.v5-dur{display:block;font-size:14px;font-weight:600;margin-bottom:14px}.v5 .v5-toc .outline{width:271px}
@@ -1322,7 +1322,7 @@ function lvDoneHTML(L){ const id=L.id, r=refl(id), f=reflForm(id);
  const row1=`<section class="er-sum er-grid" aria-label="Lesson summary"><div class="er-main"><div class="er-title"><h2>${esc(L.title)}</h2>${okChip('Completed')}</div><div class="er-left"><div class="er-row"><div class="er-k">Time spent</div><div class="er-v">${esc(timeSpent(id))}</div></div>${body}</div></div>
   <aside class="er-qr er-card"><div class="qr-box">${qrSVG(103)}</div><b>Reflect with Nectar</b><span>Scan with your phone to open this lesson plan in Nectar.</span>${WA_OPENS(18)}</aside></section>`;
  const nx=ALL[idx(id)+1], N=nx&&nx.id===realNextId()&&full(nx.id);
- const row2=N?`<section class="er-next" aria-label="Coming up next"><div class="top"><div><div class="mrow"><span class="nx-st"><span class="al-nx">${I('right')}</span>Next</span><span class="meta">${esc(nx.unit.title.split(':')[0])}</span></div><h3>Lesson ${nx.num}: ${esc(nx.title)}</h3>${nx.objective?`<p class="obj">${esc(nx.objective.replace(/^./,c=>c.toUpperCase()))}</p>`:''}</div><button class="btn btn-pri" data-act="opennext" data-nid="${nx.id}">View</button></div>
+ const row2=N?`<section class="er-next" aria-label="Coming up next"><div class="top"><div><div class="mrow"><span class="nx-st"><span class="al-nx">${I('right')}</span>Next</span></div><h3>Lesson ${nx.num}: ${esc(nx.title)}</h3>${nx.objective?`<p class="obj">${esc(nx.objective.replace(/^./,c=>c.toUpperCase()))}</p>`:''}</div><button class="btn btn-pri" data-act="opennext" data-nid="${nx.id}">View</button></div>
   <div class="det"><div class="grp"><div class="lab">What to get ready</div>${ckRows(nx.id,0,false,true)}</div><div>${NEXT_REMIND[nx.id]?`<div class="grp"><div class="lab">Remind learners</div><p>${esc(NEXT_REMIND[nx.id])}</p></div>`:''}</div></div></section>`:'';
  return `<div class="lv-done">${row1}${row2}</div>`; }
 function lvOverviewHTML(L){ const obj=L.objectives||[]; const ready=(L.getReady||[]).filter(b=>b.text); const pres=lessonRes(L).filter(r=>R[r]);
