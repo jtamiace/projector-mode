@@ -820,6 +820,7 @@ div.ck-row{cursor:default}div.ck-row .ck-t{cursor:default}
 .hb-r1 input{width:18px;height:18px;margin:1px;accent-color:var(--pri);flex:none;cursor:pointer}
 .hb-r1 .pa-lt{flex:1;min-width:0}
 .hb-r1 .pa-soon{margin-left:auto;flex:none}
+.pa-od .hb-r1 .pa-lt{overflow:hidden}.pa-od .hb-r1 .pa-ln{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .hb-it>.pa-tx{font-size:14px;line-height:1.4}
 .hb-row .pa-row.hb-it.pa-od{padding:8px 12px}
 .hb-row .pa-row.pa-od{border-left:0;padding-left:12px;padding-right:12px;border-radius:4px}
@@ -831,10 +832,11 @@ div.ck-row{cursor:default}div.ck-row .ck-t{cursor:default}
 .hb-cb{display:flex;align-items:stretch;min-height:506px}
 .hb-nav{display:flex;gap:8px;flex:none;margin-right:auto}.hb-ib{width:40px;padding:0;justify-content:center;border-radius:50%}
 .hb-b .hb-meta{padding:0}
-.hb-det{padding-top:16px}.hb-tr{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.hb-tl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}.hb-ib svg.i{width:24px;height:24px}
+.hb-det{padding-top:16px}.hb-tr{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.hb-tl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}.hb-tc{display:flex;align-items:center;gap:8px;flex:none}.hb-ib svg.i{width:24px;height:24px}
 .hb-pn .pa-hd{gap:8px;margin-bottom:8px}.hb-pn .pa-hd h2{font-size:16px;line-height:1.3}.hb-pn .pa-hd .inv{width:18px;height:18px}
 .hb-cb>.hb-b{flex:1;min-width:0;padding:16px 24px}
-.hb-cb>.hb-pn{width:400px;flex:none;border-right:1px solid var(--line);padding:24px 16px 0 24px}
+.hb-cb>.hb-pn{width:400px;flex:none;border-right:1px solid var(--line);padding:24px 4px 0 24px}
+.hb-pn .hb-in{padding-right:8px}
 .hb-b{padding:16px 24px;display:flex;flex-direction:column;gap:12px}.hb-b>.hb-meta{margin:0}
 .hb-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}.hb-chips{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hb-det{display:flex;flex-direction:column;gap:8px}.hb-det .hb-un{margin-top:-4px}
@@ -1062,7 +1064,7 @@ function planAheadHTML(){ const items=dueItems(), u=S.paUndo&&prepList(u0())[S.p
  return `<div class="card pa" id="planahead"><div class="pa-hd">${INV(24,'#212121')}<h2>Plan now</h2></div>${alert}${items.length?`<div class="pa-th"><span>Step</span><span>Lesson</span></div>${rows}${more}`:'<div class="pa-none">All done for now</div>'}</div>`; }
 function planNowB(){ const items=dueItems(), u=S.paUndo&&prepList(u0())[S.paUndo.i]?S.paUndo:null;
  const rows=items.map(({id,i,u})=>{ const [t,v]=prepList(id)[i], l=byId(id), od=isOverdue(u);
-  return `<div class="pa-row hb-it${od?' pa-od':''}"><div class="pa-tx">${ckText(t,v)}</div><div class="hb-r1"><input type="checkbox" data-ck="${id}" data-i="${i}" data-pa="1" aria-label="Mark as done"><span class="pa-lt"><span class="hb-for">For </span><button class="link pa-ln" data-open="${id}">${l.num}: ${esc(l.title)}</button></span>${od?'<span class="pa-soon">Do this soon</span>':''}</div></div>`; }).join('');
+  return `<div class="pa-row hb-it${od?' pa-od':''}"><div class="pa-tx">${ckText(t,v)}</div><div class="hb-r1"><input type="checkbox" data-ck="${id}" data-i="${i}" data-pa="1" aria-label="Mark as done"><span class="pa-lt"><button class="link pa-ln" data-open="${id}">Lesson ${l.num}: ${esc(l.title)}</button></span>${od?'<span class="pa-soon">Do this soon</span>':''}</div></div>`; }).join('');
  const alert=u?`<div class="pa-alert" role="status"><span class="pa-ok">${I('check')}</span><span class="pa-am">Step marked as done</span><button class="btn btn-flat" data-act="paundo">Undo</button><button class="icon-btn pa-x" data-act="padismiss" aria-label="Dismiss">${I('close')}</button></div>`:'';
  return `<div class="pa hb-pn" id="planahead"><div class="pa-hd">${INV(24,'#212121')}<h2>Plan now</h2></div>${alert}<div class="hb-scroll"><div class="hb-in" id="pascroll">${items.length?rows:'<div class="pa-none">All done for now</div>'}</div></div></div>`; }
 function homeB(sel,l,L,st,stat,acts,mins,gi){
@@ -1076,7 +1078,7 @@ function homeB(sel,l,L,st,stat,acts,mins,gi){
  const actsB=!L?`<span class="muted" style="font-size:14px">Not in this prototype</span><button class="btn btn-flat" disabled>View</button><button class="btn btn-pri" disabled>Start lesson</button>`:st==='live'?`<button class="btn btn-flat" data-act="view">View</button><button class="btn btn-pri" data-act="continue">Continue</button>`:st==='done'?`<button class="btn btn-flat" data-act="view">View</button><button class="btn btn-sec" data-act="restart">Restart lesson</button>`:`<button class="btn btn-flat" data-act="view">View</button><button class="btn btn-pri" data-act="start">Start lesson</button>`;
  const panel=S.homePanel?`<button class="hb-scrim" data-act="hbpanel" aria-label="Close lesson plans" tabindex="-1"></button><aside class="hb-panel" aria-label="Lesson plans"><div class="pp-head"><span>Lesson plans</span><button class="icon-btn" data-act="hbpanel" aria-label="Close lesson plans" title="Close lesson plans">${I('menu')}</button></div><div class="pp-list" id="splist">${ppUnitsHTML(sel)}</div></aside>`:'';
  return `<div class="card hb-lp hb-row"><div class="hb-hd v5-hd"><h2>Lesson plans</h2><button class="btn btn-flat" data-act="hbpanel">View all</button></div>
-   <div class="hb-cb">${planNowB()}<div class="hb-b"><div class="hb-meta"><span class="hb-nav"><button class="btn btn-sec hb-ib" data-nav="-1" aria-label="Previous lesson" title="Previous lesson"${gi===0?' disabled':''}>${I('left')}</button><button class="btn btn-sec hb-ib" data-nav="1" aria-label="Next lesson" title="Next lesson"${gi===ALL.length-1?' disabled':''}>${I('right')}</button></span><div class="hb-acts">${actsB}</div></div><div class="hb-det"><div class="hb-tr"><span class="hb-tl"><h3 class="hb-t">${esc(l.title)}</h3>${stB}</span>${st==='done'?'':`<span class="hb-min">${mins} minutes</span>`}</div><div class="obj">${esc(l.objective)}</div></div>${body}</div></div>
+   <div class="hb-cb">${planNowB()}<div class="hb-b"><div class="hb-meta"><span class="hb-nav"><button class="btn btn-sec hb-ib" data-nav="-1" aria-label="Previous lesson" title="Previous lesson"${gi===0?' disabled':''}>${I('left')}</button><button class="btn btn-sec hb-ib" data-nav="1" aria-label="Next lesson" title="Next lesson"${gi===ALL.length-1?' disabled':''}>${I('right')}</button></span><div class="hb-acts">${actsB}</div></div><div class="hb-det"><div class="hb-tr"><span class="hb-tl"><h3 class="hb-t">${esc(l.title)}</h3></span><span class="hb-tc">${stB}${st==='done'?'':`<span class="hb-min">${mins} minutes</span>`}</span></div><span class="hb-un">${esc(l.unit.title)}</span><div class="obj">${esc(l.objective)}</div></div>${body}</div></div>
  </div>${panel}`; }
 function ckText(t,v){
  if(Array.isArray(v)) return `<span class="vb">${t==='Watch'?'Watch':'Preview'}</span>${v.map(r=>pill(r,'static')).join('')}<span class="bc">before class</span>`;
@@ -1515,7 +1517,7 @@ document.addEventListener('click',e=>{
  if(act==='uptog'){ S.upOpen=S.upOpen||{}; S.upOpen[d.id]=!S.upOpen[d.id]; save(); rerender(); return; }
  if(act==='upall'){ go('#/lessons'); return; }
  if(act==='hbpanel'){ S.homePanel=!S.homePanel; save(); renderHome(); const b=S.homePanel?$('.hb-panel .icon-btn'):$('.hb-hd [data-act="hbpanel"]'); if(b) b.focus(); return; }
- if(act==='padismiss'){ S.paUndo=null; const a=$('.pa-alert'); if(a) a.remove(); const pa=$('#planahead'); if(pa&&!pa.querySelector('.pa-row')) pa.remove(); return; }
+ if(act==='padismiss'){ S.paUndo=null; const a=$('.pa-alert'); if(a) a.remove(); const pa=$('#planahead'); if(pa&&!LAYOUT_B&&!pa.querySelector('.pa-row')) pa.remove(); return; }
  if(act==='paundo'){ const u=S.paUndo; if(u){ S.prepDone=S.prepDone||{}; (S.prepDone[u.id]=S.prepDone[u.id]||{})[u.i]=false; S.paUndo=null; save(); const y=scrollY, ls=($('#lplist')||{}).scrollTop||0; renderHome(); scrollTo(0,y); const b=$('#lplist'); if(b) b.scrollTop=ls; toast('Undone'); } return; }
  if(act==='pamore'){ S.paOpen=!S.paOpen; save(); const y=scrollY; renderHome(); scrollTo(0,y); return; }
  if(act==='alunit'){ S.allUnits=S.allUnits||{}; S.allUnits[d.uid]=!S.allUnits[d.uid]; save(); rerender(); return; }
